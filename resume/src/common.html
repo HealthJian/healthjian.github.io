@@ -96,6 +96,7 @@
     }
 
     .resume-nav a {
+      position: relative;
       color: var(--text-color);
       text-decoration: none;
       font-size: 0.82rem;
@@ -105,7 +106,21 @@
       border: 1px solid transparent;
       border-radius: 999px;
       opacity: 0.82;
-      transition: all 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+        opacity 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .resume-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 0.12rem;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent-color);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
     }
 
     .resume-nav a:hover {
@@ -115,26 +130,112 @@
       opacity: 1;
     }
 
+    .resume-nav a.is-active {
+      color: var(--accent-color);
+      background: var(--hover-bg);
+      border-color: var(--border-color);
+      box-shadow: 0 2px 8px var(--shadow);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .resume-nav a.is-active::after {
+      transform: scaleX(1);
+    }
+
     .lang-toggle, .theme-toggle, .contact-btn {
       background: var(--hover-bg);
       border: 1px solid var(--border-color);
       font-size: 0.85rem;
       color: var(--text-color);
       cursor: pointer;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      transition: all 0.2s;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+        box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .contact-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
       background: var(--accent-color);
       color: white;
       border: none;
     }
 
+    .lang-toggle, .theme-toggle {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      height: 38px;
+      padding: 3px;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px var(--shadow);
+    }
+
+    .lang-toggle { width: 88px; }
+    .theme-toggle { width: 74px; }
+
     .lang-toggle:hover, .theme-toggle:hover {
       border-color: var(--accent-color);
+      box-shadow: 0 4px 12px var(--shadow);
+      transform: translateY(-1px);
     }
+
+    .lang-toggle:active, .theme-toggle:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .lang-toggle:focus-visible, .theme-toggle:focus-visible, .contact-btn:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 3px;
+    }
+
+    .lang-slider, .theme-thumb {
+      position: absolute;
+      z-index: 0;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 999px;
+      background: var(--accent-color);
+      box-shadow: 0 2px 7px var(--shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lang-option, .theme-icon {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      pointer-events: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lang-option {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      opacity: 0.62;
+    }
+
+    .lang-toggle[data-lang="zh"] .lang-option[data-lang-value="zh"],
+    .lang-toggle[data-lang="en"] .lang-option[data-lang-value="en"] {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    .lang-toggle[data-lang="en"] .lang-slider,
+    .theme-toggle[aria-pressed="true"] .theme-thumb {
+      transform: translateX(100%);
+    }
+
+    .theme-icon { font-size: 0.78rem; }
+    .theme-toggle .fa-sun { color: #ffffff; }
+    .theme-toggle .fa-moon { color: var(--text-color); opacity: 0.62; }
+    .theme-toggle[aria-pressed="true"] .fa-sun { color: var(--text-color); opacity: 0.62; }
+    .theme-toggle[aria-pressed="true"] .fa-moon { color: #ffffff; opacity: 1; }
 
     main {
       max-width: 850px;
@@ -175,8 +276,6 @@
       height: 60px;
       border-radius: 15px;
       object-fit: cover;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .intro-header .avatar-small {
@@ -184,14 +283,6 @@
       left: -78px;
       top: 50%;
       transform: translateY(-50%);
-    }
-
-    .avatar-small:hover {
-      transform: scale(1.1) rotate(3deg);
-    }
-
-    .intro-header .avatar-small:hover {
-      transform: translateY(-50%) scale(1.08) rotate(3deg);
     }
 
     .item-header {
@@ -257,6 +348,15 @@
       font-size: 0.86rem;
       margin: -1rem 0 1.6rem;
       opacity: 0.68;
+    }
+
+    .publications-empty {
+      padding: 1.4rem;
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.65;
     }
 
     .sub-info-group {
@@ -412,7 +512,7 @@
     }
 
     .profile-social {
-      justify-content: flex-start;
+      justify-content: center;
       margin-top: 1.1rem;
       gap: 1.1rem;
     }
@@ -504,12 +604,6 @@
         left: 0;
       }
     }
-    
-    @keyframes photoWiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-10deg) scale(1.1); }
-      75% { transform: rotate(10deg) scale(1.1); }
-    }
   </style>
 </head>
 <body>
@@ -518,8 +612,9 @@
       <div class="logo" id="logo">G</div>
     </div>
     <nav class="resume-nav" aria-label="Resume sections">
-      <a href="#intro" data-en="Profile" data-zh="简介">Profile</a>
+      <a href="#intro" class="is-active" aria-current="location" data-en="Profile" data-zh="简介">Profile</a>
       <a href="#education" data-en="Education" data-zh="教育">Education</a>
+      <a href="#publications" data-en="Papers &amp; Patents" data-zh="论文&amp;专利">Papers &amp; Patents</a>
       <a href="#work" data-en="Work" data-zh="工作">Work</a>
       <a href="#skills" data-en="Skills" data-zh="技能">Skills</a>
       <a href="#internship" data-en="Internships" data-zh="实习">Internships</a>
@@ -528,8 +623,16 @@
       <a href="#evaluation" data-en="Evaluation" data-zh="评价">Evaluation</a>
     </nav>
     <div class="nav-btns">
-      <button class="lang-toggle" id="langToggle">中 / EN</button>
-      <button class="theme-toggle" id="themeToggle">🌓</button>
+      <button class="lang-toggle" id="langToggle" type="button" data-lang="en" aria-label="Switch to Chinese" title="Switch to Chinese">
+        <span class="lang-slider" aria-hidden="true"></span>
+        <span class="lang-option" data-lang-value="zh" aria-hidden="true">中</span>
+        <span class="lang-option" data-lang-value="en" aria-hidden="true">EN</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <i class="fas fa-sun theme-icon" aria-hidden="true"></i>
+        <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
+      </button>
       <button class="contact-btn" id="contactBtn" data-en="Contact" data-zh="联系我">Contact</button>
     </div>
   </header>
@@ -540,15 +643,15 @@
         <img src="../../images/5679705c1eb83ed4787a82ddaa142099.png" alt="Portrait" class="avatar-small" id="avatar" />
         <h2 data-en="Profile" data-zh="个人简介">Profile</h2>
       </div>
-      <p class="section-note" data-en="Last updated: 2026/10/13." data-zh="当前页面的最新更新时间截止 2026/10/13。">Last updated: 2026/10/13.</p>
-      <p data-en="I am a bachelor's graduate in <strong>Data Science and Big Data Technology</strong> from <strong>China University of Mining and Technology</strong>. My undergraduate thesis was an intelligent resume generation assistant based on large language models, supervised by Professor Xia Zhanguo. I focus my work and learning on <strong>AIGC + Fab, data analysis and visualization, semiconductor yield improvement, semiconductor AI Agents, and model fine-tuning</strong>. With a solid foundation in computer systems, I am committed to translating frontier AI technology into practical business value. I am currently employed at <strong>China Resources Microelectronics · Wuxi</strong>." 
-         data-zh="我是来自 <strong>中国矿业大学</strong> 数据科学与大数据技术专业的本科毕业生。我的本科毕业设计是基于大模型的智能简历生成助手，指导老师是夏战国教授。我专注于 <strong>AIGC+Fab、数据分析与可视化、半导体良率提升、半导体AI Agent、模型微调</strong> 领域的工作与学习。拥有较为扎实的计算机底层背景，致力于将前沿 AI 技术转化为实际的业务价值。目前就业于<strong>华润微电子 · 无锡</strong>">
-        I am a bachelor's graduate in <strong>Data Science and Big Data Technology</strong> from <strong>China University of Mining and Technology</strong>. My undergraduate thesis was an intelligent resume generation assistant based on large language models, supervised by Professor Xia Zhanguo. I focus my work and learning on <strong>AIGC + Fab, data analysis and visualization, semiconductor yield improvement, semiconductor AI Agents, and model fine-tuning</strong>. With a solid foundation in computer systems, I am committed to translating frontier AI technology into practical business value. I am currently employed at <strong>China Resources Microelectronics · Wuxi</strong>.
+      <p class="section-note" data-en="Last updated: 2026/12/12." data-zh="当前页面的最新更新时间截止 2026/12/12。">Last updated: 2026/12/12.</p>
+      <p data-en="I currently work at <strong>China Resources Microelectronics · Wuxi</strong>, providing intelligent support for the Manufacturing Center. My main areas are <strong>reinforcement learning, operations research, and AI for manufacturing</strong>.<br><br>My reinforcement learning work focuses on equipment maintenance and predictive maintenance. I am adapting RL algorithms such as PPO to industrial scenarios and using FDC, SPC, TK, QC, Inline/Offline Data, PMS, and YMS data to predict, from multiple perspectives, whether equipment requires preventive maintenance (PM). As part of this work, I developed an FDC parameter weighting and annotation platform that helps frontline equipment engineers assign weights to feature fields and enrich their definitions, feeding these insights back into RL algorithm refinements. The project has a long cycle and presents substantial technical challenges.<br><br>My operations research work focuses on an optimized wafer sampling strategy based on routes and coverage cycles. The legacy sampling system could no longer meet inspection requirements, creating risks of missed inspections and wafer scrap. The new strategy maximizes coverage of the least-recently-covered paths, chambers, and tools across the production–metrology equipment groups within the studied scope.<br><br><strong>Wafer@Risk</strong> uses tool WPH and ACPROUTE data to characterize inspection capacity, allocating available capacity according to currently missed inspections. Proven machine learning algorithms will be introduced progressively to improve reliability and predictive capability.<br><br>My manufacturing AI work centers on RAG knowledge bases for enterprise Q&amp;A, SOP, OCAP, and other documents. This effort faces several challenges. Image-to-Text is currently used to convert essential document content into structured documents for parsing into the knowledge base, but accuracy remains difficult to improve. Constrained by private on-premises computing resources, future work will explore technologies such as knowledge graphs to improve retrieval precision and ensure the right information is found.<br><br>I graduated from <strong>C-U-M-T</strong>, School of Computer Science and Technology / School of Artificial Intelligence, majoring in Data Science and Big Data Technology. My background spans AI + Fab, data analysis and visualization, manufacturing workforce efficiency, RL, and virtual metrology. Through work and study, I have developed a solid foundation in computer systems alongside cross-functional communication and business delivery capabilities, and I am committed to turning frontier AI technologies into practical business value."
+         data-zh="我目前工作于<strong>华润微电子 · 无锡</strong>，为制造中心提供智能支持，主要方向是<strong>强化学习、运筹学、制造业AI</strong>。<br><br>强化学习的课题是设备检修与预测性维护，进展是对诸如 PPO 等 RL 算法做工业场景改造，利用 FDC、SPC、TK、QC、Inline/Offline Data、PMS、YMS 等数据来多维度预测是否要对设备进行 PM。在这期间开发了 FDC 参数权重标注平台，为一线设备工程师提供相关特征字段的权重标注与含义富集，并进一步对 RL 算法进行调整，项目周期长，难度大。<br><br>运筹学的课题是基于路径与覆盖周期的最优化选片策略。面对老旧的机台选片系统，原先的选片策略无法满足抽检要求，导致晶圆漏检与报废风险。基于这套选片策略，可以最大程度上对所研究范围内的生产-量测机组群，优先覆盖最久未覆盖的路径、腔体与机台。<br><br><strong>Wafer@Risk</strong> 基于机台 WPH、ACPROUTE 等数据进行检测产能的描述，目的是根据当前的遗漏抽检情况来分配检测产能，未来逐步引入成熟的机器学习算法来提升可靠性与预测性。<br><br>制造业 AI 的课题主要是企业 Q&amp;A、SOP、OCAP 等文档 RAG 知识库构建，面临诸多问题。目前多采用 Image-to-Text 将文档内的基本内容转换为可被解析并进入知识库的结构化文档，但正确性仍然难以提升。受限于本地私有化算力，未来需要引入知识图谱等技术来解决“找得对”的问题。<br><br>我是来自 <strong>C-U-M-T 计算机科学与技术学院/人工智能学院</strong> 数据科学与大数据技术专业的毕业生。我的背景具有 AI+Fab、数据分析与可视化、制造业人效提升、RL、虚拟量测。经过工作与学习，拥有较为扎实的计算机底层背景、跨部门沟通与业务交付能力，致力于将前沿 AI 技术转化为实际的业务价值。">
+        I currently work at <strong>China Resources Microelectronics · Wuxi</strong>, providing intelligent support for the Manufacturing Center. My main areas are <strong>reinforcement learning, operations research, and AI for manufacturing</strong>.<br><br>My reinforcement learning work focuses on equipment maintenance and predictive maintenance. I am adapting RL algorithms such as PPO to industrial scenarios and using FDC, SPC, TK, QC, Inline/Offline Data, PMS, and YMS data to predict, from multiple perspectives, whether equipment requires preventive maintenance (PM). As part of this work, I developed an FDC parameter weighting and annotation platform that helps frontline equipment engineers assign weights to feature fields and enrich their definitions, feeding these insights back into RL algorithm refinements. The project has a long cycle and presents substantial technical challenges.<br><br>My operations research work focuses on an optimized wafer sampling strategy based on routes and coverage cycles. The legacy sampling system could no longer meet inspection requirements, creating risks of missed inspections and wafer scrap. The new strategy maximizes coverage of the least-recently-covered paths, chambers, and tools across the production–metrology equipment groups within the studied scope.<br><br><strong>Wafer@Risk</strong> uses tool WPH and ACPROUTE data to characterize inspection capacity, allocating available capacity according to currently missed inspections. Proven machine learning algorithms will be introduced progressively to improve reliability and predictive capability.<br><br>My manufacturing AI work centers on RAG knowledge bases for enterprise Q&amp;A, SOP, OCAP, and other documents. This effort faces several challenges. Image-to-Text is currently used to convert essential document content into structured documents for parsing into the knowledge base, but accuracy remains difficult to improve. Constrained by private on-premises computing resources, future work will explore technologies such as knowledge graphs to improve retrieval precision and ensure the right information is found.<br><br>I graduated from <strong>C-U-M-T</strong>, School of Computer Science and Technology / School of Artificial Intelligence, majoring in Data Science and Big Data Technology. My background spans AI + Fab, data analysis and visualization, manufacturing workforce efficiency, RL, and virtual metrology. Through work and study, I have developed a solid foundation in computer systems alongside cross-functional communication and business delivery capabilities, and I am committed to turning frontier AI technologies into practical business value.
       </p>
       <div class="social-links profile-social">
         <a href="https://www.github.com/cainiaojian" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
         <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:gaojian_2026@outlook.com" class="social-link" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="mailto:gaojian1573@foxmail.com" class="social-link" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
         <a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Xiaohongshu" title="Xiaohongshu"><i class="fas fa-book-open"></i></a>
         <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
         <button type="button" class="social-link wechat-trigger" aria-label="WeChat" title="WeChat"><i class="fab fa-weixin"></i></button>
@@ -572,11 +675,18 @@
             <span data-en="B.Eng in Data Science & Big Data Technology (GPA: 3.44/4.0)" data-zh="数据科学与大数据技术 · 本科 (GPA: 3.44/4.0)">B.Eng in Data Science & Big Data Technology (GPA: 3.44/4.0)</span>
           </div>
           <div class="sub-info-group">
-            <span class="score-tag" data-en="CET-4: 500" data-zh="英语四级：500分">CET-4: 500</span>
-            <span class="score-tag" data-en="CET-6: 471" data-zh="英语六级：471分">CET-6: 471</span>
+            <span class="score-tag" data-en="CTE-4" data-zh="CTE-4">CTE-4</span>
+            <span class="score-tag" data-en="CTE-6" data-zh="CTE-6">CTE-6</span>
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="publications">
+      <div class="section-header">
+        <h2 data-en="Papers &amp; Patents" data-zh="论文&amp;专利">Papers &amp; Patents</h2>
+      </div>
+      <div class="publications-empty" data-en="Papers and patents will be added after they are organized." data-zh="论文与专利内容待整理补充。">Papers and patents will be added after they are organized.</div>
     </section>
 
     <section id="work">
@@ -590,10 +700,7 @@
         </div>
         <div class="sub-info" data-en="Yield Big Data Engineer / AI Engineer" data-zh="良率大数据工程师 / AI 工程师">Yield Big Data Engineer / AI Engineer</div>
         <ul class="content-list">
-          <li data-en="Participated in Agent platform development, covering the yield knowledge hub, IT system construction for manufacturing-center modules, and FDC sign-off authorization for module equipment." data-zh="参与 Agent 平台建设，负责良率知识中枢、制造中心模组 IT 建设，以及各模组机台设备 FDC 签核授权等工作。">Participated in Agent platform development, covering the yield knowledge hub, IT system construction for manufacturing-center modules, and FDC sign-off authorization for module equipment.</li>
-          <li data-en="Developed an industrial AI decision model for manufacturing-center PM business, applying reinforcement learning to post-train large models." data-zh="制造中心工业 AI - PM 决策大模型算法开发，使用强化学习进行模型后训练。">Developed an industrial AI decision model for manufacturing-center PM business, applying reinforcement learning to post-train large models.</li>
-          <li data-en="Built web applications on the OPAS big-data platform, and developed data collection, intelligent monitoring, and email alerting systems for FDC, SPC, and KeyTool data." data-zh="OPAS 大数据平台网页开发，以及 FDC、SPC、KeyTool 等数据的收集、智能监控与邮件报警系统相关工作。">Built web applications on the OPAS big-data platform, and developed data collection, intelligent monitoring, and email alerting systems for FDC, SPC, and KeyTool data.</li>
-          <li data-en="Developed Agent applications on Dify for business scenario deployment." data-zh="基于 Dify 进行 Agent 应用开发与业务场景落地。">Developed Agent applications on Dify for business scenario deployment.</li>
+          <li data-en="Provide intelligent support for the Manufacturing Center across four connected initiatives: RL-based equipment PM and predictive maintenance with an FDC parameter weighting platform; route-and-coverage-cycle optimized wafer sampling; Wafer@Risk inspection-capacity allocation; and RAG knowledge bases for enterprise documents, forming a closed loop between algorithms, data, and business delivery." data-zh="围绕制造中心智能支持，开展设备检修与预测性维护强化学习及 FDC 参数权重标注平台建设、基于路径与覆盖周期的最优化选片、Wafer@Risk 检测产能分配和企业文档 RAG 知识库建设，推动算法、数据与业务交付形成闭环。">Provide intelligent support for the Manufacturing Center across four connected initiatives: RL-based equipment PM and predictive maintenance with an FDC parameter weighting platform; route-and-coverage-cycle optimized wafer sampling; Wafer@Risk inspection-capacity allocation; and RAG knowledge bases for enterprise documents, forming a closed loop between algorithms, data, and business delivery.</li>
         </ul>
       </div>
     </section>
@@ -702,7 +809,7 @@
         </ul>
       </div>
 
-      <p class="section-note" style="margin-top: -1.2rem;" data-en="Note: The following are undergraduate projects. Engineering projects will be updated in the future." data-zh="提示：以下为本科期间项目内容，未来会更新工程项目。">提示：以下为本科期间项目内容，未来会更新工程项目。</p>
+      <p class="section-note" style="margin-top: -1.2rem;" data-en="Note: The following are projects from my student years. Engineering projects will be added in the future." data-zh="提示：以下为学生时代项目内容，未来会更新工程项目。">提示：以下为学生时代项目内容，未来会更新工程项目。</p>
 
       <div class="experience-item" style="margin-bottom: 2rem;">
         <div class="item-header">
@@ -754,15 +861,15 @@
       <div class="section-header">
         <h2 data-en="Self-Evaluation" data-zh="自我评价">自我评价</h2>
       </div>
-      <p style="font-style: italic; font-size: 0.95rem;" data-en="A data science graduate with a solid computer systems foundation, focused on applying AI, data analysis, and visualization to semiconductor manufacturing scenarios. I value rigorous problem decomposition, cross-functional collaboration, and turning model capabilities into measurable business outcomes." 
-         data-zh="拥有扎实的计算机与数据科学背景，关注 AI、数据分析与可视化在半导体制造场景中的落地。重视严谨的问题拆解、跨部门协作，以及将模型能力转化为可衡量的业务价值。">
-        A data science graduate with a solid computer systems foundation, focused on applying AI, data analysis, and visualization to semiconductor manufacturing scenarios. I value rigorous problem decomposition, cross-functional collaboration, and turning model capabilities into measurable business outcomes.
+      <p style="font-style: italic; font-size: 0.95rem;" data-en="With a background spanning computer science, Fab operations, and manufacturing AI, I aim to keep advancing in AI + manufacturing, reinforcement learning, workforce efficiency, and data visualization. I value structured problem decomposition, cross-functional collaboration, and delivering requirements across teams."
+         data-zh="拥有计算机+Fab+制造业AI的工作背景，希望在 AI+制造业、强化学习、人效提升与数据可视化的研究中不断进步。重视问题拆解、跨部门协作、跨部分交付需求。">
+        With a background spanning computer science, Fab operations, and manufacturing AI, I aim to keep advancing in AI + manufacturing, reinforcement learning, workforce efficiency, and data visualization. I value structured problem decomposition, cross-functional collaboration, and delivering requirements across teams.
       </p>
     </section>
   </main>
 
   <footer>
-    <div class="footer-bold" data-en="Email: gaojian_2026@outlook.com" data-zh="电子邮箱：gaojian_2026@outlook.com">Email: gaojian_2026@outlook.com</div>
+    <div class="footer-bold" data-en="Email: gaojian1573@foxmail.com" data-zh="电子邮箱：gaojian1573@foxmail.com">Email: gaojian1573@foxmail.com</div>
     
     <p class="motto" id="motto" 
        data-zh="“我本将心向明月，奈何明月照沟渠”" 
@@ -773,7 +880,7 @@
     <div class="social-links">
       <a href="https://www.github.com/cainiaojian" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
       <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="mailto:gaojian_2026@outlook.com" class="social-link" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="mailto:gaojian1573@foxmail.com" class="social-link" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
       <a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Xiaohongshu" title="Xiaohongshu"><i class="fas fa-book-open"></i></a>
       <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Google Scholar" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
       <button type="button" class="social-link wechat-trigger" aria-label="WeChat" title="WeChat"><i class="fab fa-weixin"></i></button>
@@ -798,10 +905,13 @@
     const themeToggle = document.getElementById('themeToggle');
     const contactBtn = document.getElementById('contactBtn');
     const logo = document.getElementById('logo');
-    const avatar = document.getElementById('avatar');
     const wechatTriggers = document.querySelectorAll('.wechat-trigger');
     const wechatModal = document.getElementById('wechatModal');
     const wechatClose = document.getElementById('wechatClose');
+    const resumeNavLinks = Array.from(document.querySelectorAll('.resume-nav a[href^="#"]'));
+    const resumeSections = resumeNavLinks
+      .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+      .filter(Boolean);
 
     function applyLanguage(lang) {
       const elements = document.querySelectorAll('[data-en], [data-zh]');
@@ -809,10 +919,95 @@
         el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
       });
       document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-      langToggle.textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      langToggle.dataset.lang = lang;
+      const nextLanguageLabel = lang === 'zh' ? '切换为英文' : 'Switch to Chinese';
+      langToggle.setAttribute('aria-label', nextLanguageLabel);
+      langToggle.title = nextLanguageLabel;
+      syncThemeToggle();
+    }
+
+    function syncThemeToggle() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const label = currentLang === 'zh'
+        ? (isDark ? '切换为日间模式' : '切换为夜间模式')
+        : (isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.title = label;
     }
 
     applyLanguage(currentLang);
+
+    let clickedNavSection = null;
+    let navClickTimer;
+
+    function setActiveNav(sectionId) {
+      resumeNavLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${sectionId}`;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateActiveNav() {
+      if (!resumeSections.length) return;
+      if (clickedNavSection) {
+        setActiveNav(clickedNavSection);
+        return;
+      }
+
+      const header = document.querySelector('header');
+      const activationLine = (header ? header.offsetHeight : 0) + 24;
+      let activeSection = resumeSections[0];
+
+      resumeSections.forEach(section => {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          activeSection = section;
+        }
+      });
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        activeSection = resumeSections[resumeSections.length - 1];
+      }
+
+      setActiveNav(activeSection.id);
+    }
+
+    let navUpdateScheduled = false;
+    function scheduleNavUpdate() {
+      if (navUpdateScheduled) return;
+      navUpdateScheduled = true;
+      requestAnimationFrame(() => {
+        updateActiveNav();
+        navUpdateScheduled = false;
+      });
+    }
+
+    resumeNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const sectionId = link.getAttribute('href').slice(1);
+        clickedNavSection = sectionId;
+        setActiveNav(sectionId);
+        clearTimeout(navClickTimer);
+        navClickTimer = setTimeout(() => {
+          clickedNavSection = null;
+        }, 1500);
+      });
+    });
+    window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+    window.addEventListener('resize', scheduleNavUpdate);
+    window.addEventListener('scrollend', () => {
+      clearTimeout(navClickTimer);
+      navClickTimer = setTimeout(() => {
+        clickedNavSection = null;
+      }, 50);
+    });
+    window.addEventListener('load', updateActiveNav);
+    updateActiveNav();
 
     // Language switch
     langToggle.addEventListener('click', () => {
@@ -824,6 +1019,7 @@
     themeToggle.addEventListener('click', () => {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+      syncThemeToggle();
     });
 
     // Logo Animation
@@ -862,12 +1058,6 @@
       if (event.key === 'Escape' && wechatModal.classList.contains('is-open')) {
         closeWechatModal();
       }
-    });
-
-    // Avatar Wiggle
-    avatar.addEventListener('click', () => {
-      avatar.style.animation = 'photoWiggle 0.6s ease-in-out';
-      setTimeout(() => avatar.style.animation = '', 600);
     });
   </script>
 </body>
