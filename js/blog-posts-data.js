@@ -1,6 +1,18 @@
 // 博客文章数据源：供 blog.js、博客页、分类页与首页最新文章复用
 window.BLOG_POSTS_DATA = [
         {
+            "id": "smart-manufacturing-difficult-transformation-20261216",
+            "title": "制造业的智能化：一场艰难的转型，但值得硬啃",
+            "title_en": "Smart Manufacturing: A Difficult Transformation Worth Taking On",
+            "excerpt": "从制造业现场出发，梳理智能化在工作体验、根因分析、排产、缺陷分析、能耗与预测性维护等方面的真实价值，也直面数据治理、客制化、团队建设、跨部门协同与老旧系统兼容等十类现实阻力。文章讨论技术收益与组织成本的一体两面，主张先治理数据、跑通小场景，再推进 Agent 编排，以长期主义守住人机协同的最终目标。",
+            "excerpt_en": "Starting from the realities of the factory floor, this essay examines the practical value of smart manufacturing in engineering productivity, root-cause analysis, scheduling, defect analysis, energy management, and predictive maintenance. It also confronts ten barriers, including data governance, customization, team building, cross-functional coordination, and legacy-system compatibility. The article weighs technical gains against organizational costs and advocates governing data and proving small use cases before pursuing agent orchestration, with long-term thinking and human-AI collaboration as the end goal.",
+            "date": "2026-12-16",
+            "url": "/pages/blog/moban_new_md.html?md=../../context/20261216_zh_1.md",
+            "category": "tech",
+            "tags": ["制造业智能化", "工业AI", "数据治理", "AI Agent", "系统兼容", "长期主义"],
+            "tags_en": ["Smart Manufacturing", "Industrial AI", "Data Governance", "AI Agent", "System Compatibility", "Long-Term Thinking"]
+        },
+        {
             "id": "wafer-fab-sampling-control-revision-r1-retrospective-20261017",
             "title": "晶圆厂缺陷抽检控制：Revision R1 全过程复盘",
             "title_en": "Wafer Fab Defect Sampling Control: A Full Retrospective of Revision R1",
