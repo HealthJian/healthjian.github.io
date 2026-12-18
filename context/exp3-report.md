@@ -44,7 +44,7 @@
 
 使用 `pandas` 加载 `car_sentence.txt` 和 `car_label.txt`，合并为一个 DataFrame。首先检查标签分布：
 
-![标签分布](exp3/output/label_distribution.png)
+![标签分布](../images/blog/machinelearning/lstm/output/label_distribution.png)
 
 *图 1: 原始数据集情感标签分布图*
 **分析**: 该图显示负面评论 (0) 数量略多于正面评论 (1)，但整体分布相对均衡，适合进行二分类任务。
@@ -56,31 +56,31 @@
 为深入理解数据，执行了 `exp3/advanced_analysis.py` 脚本，生成了以下可视化分析：
 
 *   **文本长度分布**:
-    ![原始句子长度分布](exp3/output/original_sentence_length_distribution.png)
+    ![原始句子长度分布](../images/blog/machinelearning/lstm/output/original_sentence_length_distribution.png)
     *图 2: 原始句子长度分布（字符数）*
     观察到大部分句子长度集中在较短的范围内。
 **分析**: 图表显示评论文本长度主要集中在 0 到 100 个字符之间，呈右偏分布。这提示我们在设置序列填充长度 (如 `MAX_LEN`) 时需要考虑覆盖大部分样本，同时避免过长导致计算浪费。
 
 *   **高频词分析**: (经过清洗、分词、去停用词后)
-    ![最高频词语](exp3/output/top_words_frequency.png)
+    ![最高频词语](../images/blog/machinelearning/lstm/output/top_words_frequency.png)
     *图 3: 数据集最高频词语（Top 30）*
     高频词主要围绕汽车相关属性、评价词汇等。
 **分析**: 该图展示了去除停用词后频率最高的 30 个词语，如"空间"、"动力"、"外观"、"舒适"等，直观反映了评论内容主要围绕车辆本身的特性和使用感受。
 
 *   **按情感区分的高频词**:
-    ![区分情感词频](exp3/output/top_words_by_sentiment.png)
+    ![区分情感词频](../images/blog/machinelearning/lstm/output/top_words_by_sentiment.png)
     *图 4: 按情感分类的最高频词语（Top 20）*
     可以看出正面和负面评论常用词汇存在明显差异。
 **分析**: 对比正负面评论的高频词，可以发现明显的差异。负面评论中"问题"、"异响"、"不行"等词频率较高，而正面评论中"不错"、"满意"、"喜欢"等词更常见，这验证了使用词语特征进行情感分类的可行性。
 
 *   **高频 Bigrams 分析**:
-    ![最高频Bigrams](exp3/output/top_bigrams_frequency.png)
+    ![最高频Bigrams](../images/blog/machinelearning/lstm/output/top_bigrams_frequency.png)
     *图 5: 数据集最高频Bigrams（Top 25）*
     分析常见词组有助于理解上下文。
 **分析**: 最高频的二元词组（Bigrams）如"空间大"、"动力足"、"外观漂亮"等，进一步揭示了用户评价的具体方面和常用表达方式。
 
 *   **词云图**:
-    ![词云图](exp3/output/wordcloud.png)
+    ![词云图](../images/blog/machinelearning/lstm/output/wordcloud.png)
     *图 6: 数据集词云图*
     直观展示了数据集的核心词汇。
 **分析**: 词云图以视觉化的方式突出了数据集中最核心和最频繁出现的词语，与图 3 的词频统计结果相呼应，再次确认了评论的主要关注点。
@@ -176,21 +176,21 @@
 ### 4.1 MLP 模型性能
 
 *   **训练过程**:
-    ![MLP 训练历史](exp3/output/training_history.png)
+    ![MLP 训练历史](../images/blog/machinelearning/lstm/output/training_history.png)
     *图 7: MLP 模型训练与验证准确率/损失曲线 (最后一次运行)*
     损失曲线显示稳定收敛，但准确率曲线在约第 5 个 epoch 后进入平台期，训练准确率 (~75.6%) 与验证准确率 (~75.8%) 之间存在微小但稳定的差距，未能进一步提升。这表明模型或特征已达瓶颈。
 **分析**: 训练损失和验证损失均下降并趋于稳定，表明模型收敛。但训练准确率和验证准确率在早期提升后迅速进入平台期，且两者差距很小，说明模型没有明显过拟合，但也未能从数据中学到更多信息，性能达到了基于 TF-IDF 特征的 MLP 模型的上限。
 
 *   **最终评估**: (参考图 8, 9, 10 及控制台输出)
-    ![MLP 混淆矩阵](exp3/output/confusion_matrix.png)
+    ![MLP 混淆矩阵](../images/blog/machinelearning/lstm/output/confusion_matrix.png)
     *图 8: MLP 模型混淆矩阵 (最后一次运行)*
 **分析**: 混淆矩阵展示了模型在验证集上的具体分类结果。对角线上的数值（如左上角的负类正确预测数和右下角的正类正确预测数）表示预测正确的样本数，非对角线表示预测错误的样本数。可以看出模型在两个类别上的表现相对均衡，但存在一定数量的误分类。
 
-    ![MLP ROC曲线](exp3/output/roc_curve.png)
+    ![MLP ROC曲线](../images/blog/machinelearning/lstm/output/roc_curve.png)
     *图 9: MLP 模型 ROC 曲线 (最后一次运行)*
 **分析**: ROC 曲线描绘了不同分类阈值下真阳性率 (TPR) 与假阳性率 (FPR) 的关系。曲线越靠近左上角，性能越好。AUC (曲线下面积) 值为 0.82，表示模型具有一定的区分正负样本的能力，显著优于随机猜测（AUC=0.5 的对角线）。
 
-    ![MLP PR曲线](exp3/output/precision_recall_curve.png)
+    ![MLP PR曲线](../images/blog/machinelearning/lstm/output/precision_recall_curve.png)
     *图 10: MLP 模型 Precision-Recall 曲线 (最后一次运行)*
 **分析**: Precision-Recall 曲线展示了精确率 (Precision) 和召回率 (Recall) 之间的权衡关系。该曲线同样越靠近右上角性能越好。此图可用于评估模型在关注正类别（例如识别所有正面评论）时的表现。
 
@@ -199,21 +199,21 @@
 ### 4.2 LSTM 模型性能
 
 *   **训练过程**:
-    ![LSTM 训练历史](exp3/output_lstm/training_history_lstm.png)
+    ![LSTM 训练历史](../images/blog/machinelearning/lstm/output_lstm/training_history_lstm.png)
     *图 11: LSTM 模型训练与验证准确率/损失曲线 (最后一次运行)*
     经过调优（降低学习率 `2e-4`，增加 Dropout `0.5` 和权重衰减 `1e-4`）后，训练过程变得稳定。训练准确率持续上升至约 86%，验证准确率也上升至约 80% 左右，显著优于 MLP。但在训练后期，验证损失有轻微抬头趋势，表明仍存在轻微过拟合。
 **分析**: 与 MLP 相比，LSTM 模型的训练准确率和验证准确率都达到了更高的水平。虽然训练后期验证损失略有上升，显示出轻微过拟合的迹象，但整体性能显著优于 MLP。这表明 LSTM 更好地利用了文本的序列信息。训练曲线也显示出通过调优（如降低学习率、增加正则化）可以有效控制 LSTM 的训练过程。
 
 *   **最终评估**: (参考图 12, 13, 14 及控制台输出)
-    ![LSTM 混淆矩阵](exp3/output_lstm/confusion_matrix_lstm.png)
+    ![LSTM 混淆矩阵](../images/blog/machinelearning/lstm/output_lstm/confusion_matrix_lstm.png)
     *图 12: LSTM 模型混淆矩阵 (最后一次运行)*
 **分析**: 对比图 8，LSTM 模型在混淆矩阵对角线上的数值（正确预测数）更高，非对角线上的数值（错误预测数）更低，表明其在正负类别上的分类准确性均优于 MLP 模型。
 
-    ![LSTM ROC曲线](exp3/output_lstm/roc_curve_lstm.png)
+    ![LSTM ROC曲线](../images/blog/machinelearning/lstm/output_lstm/roc_curve_lstm.png)
     *图 13: LSTM 模型 ROC 曲线 (最后一次运行)*
 **分析**: LSTM 的 ROC 曲线更靠近左上角，其 AUC 值为 0.88，高于 MLP 的 0.82。这进一步证明 LSTM 模型具有更强的区分正负样本的能力。
 
-    ![LSTM PR曲线](exp3/output_lstm/precision_recall_curve_lstm.png)
+    ![LSTM PR曲线](../images/blog/machinelearning/lstm/output_lstm/precision_recall_curve_lstm.png)
     *图 14: LSTM 模型 Precision-Recall 曲线 (最后一次运行)*
 **分析**: LSTM 的 Precision-Recall 曲线整体位于 MLP 曲线的上方，表明在相同的召回率下，LSTM 通常能达到更高的精确率，综合性能更优。
 

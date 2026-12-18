@@ -32,7 +32,7 @@ class MarkdownRenderer {
             mermaid.initialize({
                 startOnLoad: false,
                 theme: document.body.classList.contains('dark-mode') ? 'dark' : 'default',
-                securityLevel: 'loose',
+                securityLevel: 'strict',
                 fontFamily: 'inherit'
             });
         }
@@ -51,7 +51,7 @@ class MarkdownRenderer {
         mermaid.initialize({
             startOnLoad: false,
             theme: isDark ? 'dark' : 'default',
-            securityLevel: 'loose',
+            securityLevel: 'strict',
             fontFamily: 'inherit'
         });
 
@@ -78,16 +78,6 @@ class MarkdownRenderer {
 
         // 配置marked选项
         marked.setOptions({
-            highlight: (code, lang) => {
-                if (typeof hljs !== 'undefined' && lang && hljs.getLanguage(lang)) {
-                    try {
-                        return hljs.highlight(code, { language: lang }).value;
-                    } catch (err) {
-                        console.warn('代码高亮失败:', err);
-                    }
-                }
-                return code;
-            },
             langPrefix: 'hljs language-',
             breaks: true,
             gfm: true
@@ -128,13 +118,13 @@ class MarkdownRenderer {
                 return `<div class="mermaid-container"><pre class="mermaid" id="${id}">${this.escapeHtml(code)}</pre></div>`;
             }
 
-            const validLang = language && hljs && hljs.getLanguage(language) ? language : 'plaintext';
-            const highlightedCode = hljs ? hljs.highlight(code, { language: validLang }).value : code;
+            const validLang = language && window.hljs?.getLanguage(language) ? language : 'plaintext';
+            const highlightedCode = window.hljs ? hljs.highlight(code, { language: validLang }).value : this.escapeHtml(code);
             
             return `<div class="code-block">
                 <div class="code-header">
                     <span class="code-language">${validLang}</span>
-                    <button class="copy-code-btn" onclick="copyToClipboard(this)" title="复制代码">
+                    <button class="copy-code-btn" type="button" title="复制代码">
                         <i class="fas fa-copy"></i>
                     </button>
                 </div>
@@ -164,10 +154,10 @@ class MarkdownRenderer {
         renderer.image = (href, title, text) => {
             // 修正相对路径
             const correctedHref = this.correctImagePath(href);
-            const titleAttr = title ? ` title="${title}"` : '';
-            const altAttr = text ? ` alt="${text}"` : '';
+            const titleAttr = title ? ` title="${this.escapeAttribute(title)}"` : '';
+            const altAttr = text ? ` alt="${this.escapeAttribute(text)}"` : '';
             
-            return `<img src="${correctedHref}"${altAttr}${titleAttr} loading="lazy" onerror="this.onerror=null; this.classList.add('image-error'); this.style.display='block';">`;
+            return `<img src="${this.escapeAttribute(correctedHref)}"${altAttr}${titleAttr} loading="lazy">`;
         };
 
         marked.use({ renderer });
@@ -549,7 +539,7 @@ class MarkdownRenderer {
             const item = document.createElement('li');
             item.id = this.getFootnoteTargetId(id);
             item.className = 'markdown-footnote-item';
-            item.innerHTML = `<span class="markdown-footnote-label">[${this.escapeHtml(id)}]</span> ${this.renderFootnoteContent(definition.content)}`;
+            item.innerHTML = this.cleanArticle(`<span class="markdown-footnote-label">[${this.escapeHtml(id)}]</span> ${this.renderFootnoteContent(definition.content)}`);
 
             list.appendChild(item);
         });
@@ -562,7 +552,7 @@ class MarkdownRenderer {
 
     postprocessFootnotes(html, definitions) {
         const wrapper = document.createElement('div');
-        wrapper.innerHTML = html;
+        wrapper.innerHTML = this.cleanArticle(html);
         this.replaceFootnoteReferences(wrapper);
         this.appendFootnoteSection(wrapper, definitions);
         return wrapper.innerHTML;
@@ -605,11 +595,14 @@ class MarkdownRenderer {
 
             // 将渲染后的HTML插入到目标元素
             if (targetElement) {
-                targetElement.innerHTML = htmlContent;
+                targetElement.replaceChildren(this.cleanArticle(htmlContent, true));
+                targetElement.querySelectorAll('button.copy-code-btn').forEach(button => {
+                    button.addEventListener('click', () => window.copyToClipboard(button));
+                });
                 
                 // 重新初始化代码高亮
                 if (typeof hljs !== 'undefined') {
-                    targetElement.querySelectorAll('pre code').forEach((block) => {
+                    targetElement.querySelectorAll('pre code:not(.hljs)').forEach((block) => {
                         hljs.highlightElement(block);
                     });
                 }
@@ -774,22 +767,58 @@ class MarkdownRenderer {
         });
     }
 
-    // 从文件加载Markdown内容
-    async loadMarkdownFile(filePath) {
-        try {
-            // 保存当前Markdown文件路径，供图片路径修正使用
-            this.currentMarkdownFile = filePath;
+    cleanArticle(html, fragment = false) {
+        if (!window.DOMPurify?.isSupported) throw new Error('Article sanitizer unavailable');
+        return window.DOMPurify.sanitize(html, {
+            USE_PROFILES: { html: true, svg: true, svgFilters: true },
+            FORBID_TAGS: ['style', 'form', 'input', 'textarea', 'select', 'iframe', 'object', 'embed', 'foreignObject'],
+            FORBID_ATTR: ['style', 'srcdoc', 'formaction', 'autofocus'],
+            RETURN_DOM_FRAGMENT: fragment
+        });
+    }
 
-            const response = await fetch(filePath);
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const markdownText = await response.text();
-            return markdownText;
-        } catch (error) {
-            console.error('加载Markdown文件失败:', error);
-            throw error;
+    // Resolve relative links once, before any language lookup or request.
+    articlePath(value) {
+        const url = new URL(value, location.href);
+        const path = decodeURIComponent(url.pathname);
+        if (url.origin !== location.origin || !['https:', 'http:'].includes(url.protocol)
+            || url.username || url.password || url.search || url.hash
+            || !/^\/context\/(?:[\p{L}\p{N}_ .-]+\/)*[\p{L}\p{N}_ .-]+\.md$/u.test(path)
+            || path.split('/').some(part => part === '.' || part === '..')) {
+            throw new Error('Invalid article path');
         }
+        return url.pathname;
+    }
+
+    async loadMarkdownFile(filePath) {
+        const path = this.articlePath(filePath);
+        const response = await fetch(path, { mode: 'same-origin', redirect: 'error' });
+        if (!response.ok) throw new Error('Article HTTP ' + response.status);
+        this.currentMarkdownFile = path;
+        return response.text();
+    }
+
+    async loadTranslation(value, lang) {
+        const base = this.articlePath(value);
+        const match = base.match(/_(zh|en)(_\d+)?\.md$/i);
+        const post = [window.BLOG_POSTS_DATA, window.GAMEBLOG_POSTS_DATA, window.TRAVELBLOG_POSTS_DATA].filter(Array.isArray).flat().find(row => {
+            const md = new URL(row.url, location.href).searchParams.get('md');
+            return md && new URL(md, location.href).pathname === base;
+        });
+        const preferred = match
+            ? base.slice(0, match.index) + '_' + lang + (match[2] || '') + '.md'
+            : base.replace(/\.md$/i, '_' + lang + '.md');
+        let path = preferred;
+        if ((!match && !post && base !== '/context/test.md') || post?.singleFile || (post?.availableLanguages && !post.availableLanguages.includes(lang))) path = base;
+        let text;
+        try {
+            text = await this.loadMarkdownFile(path);
+        } catch (error) {
+            if (path === base) throw error;
+            path = base;
+            text = await this.loadMarkdownFile(base);
+        }
+        return { path, text, fallback: Boolean(match && preferred !== path) };
     }
 
     // 渲染数学公式
@@ -825,7 +854,7 @@ class MarkdownRenderer {
                         element.innerHTML = html;
                     } catch (error) {
                         console.error('块级数学公式渲染失败:', formula, error);
-                        element.innerHTML = `<span style="color: #cc0000;">渲染错误: ${formula}</span>`;
+                        element.textContent = `渲染错误: ${formula}`;
                     }
                 }
             });
@@ -854,7 +883,7 @@ class MarkdownRenderer {
                         element.innerHTML = html;
                     } catch (error) {
                         console.error('行内数学公式渲染失败:', formula, error);
-                        element.innerHTML = `<span style="color: #cc0000;">渲染错误: ${formula}</span>`;
+                        element.textContent = `渲染错误: ${formula}`;
                     }
                 }
             });

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/dark-mode.css">
     <link rel="stylesheet" href="../css/footer-enhanced.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 
     <style>
     /* ========== Categories Page Styles ========== */
@@ -28,7 +28,7 @@
         content: '';
         position: absolute;
         top: -140px; left: -120px;
-        width: 520px; height: 520px;
+        width: min(520px, calc(100% + 120px)); aspect-ratio: 1;
         background: radial-gradient(circle, rgba(0, 122, 255, .12) 0%, transparent 62%);
         pointer-events: none;
     }

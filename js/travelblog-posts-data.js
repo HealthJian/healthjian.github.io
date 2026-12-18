@@ -7,6 +7,7 @@ window.TRAVELBLOG_POSTS_DATA = [
         excerpt: '测试旅行类 Markdown 的图文交叉布局、图注、图片交互、首字沉降、路线图、SVG、公式和表情块。',
         excerpt_en: 'A travel Markdown test for split media, captions, image interactions, drop caps, route diagrams, SVG, formulas, and playful notes.',
         date: '2026-06-14',
+        singleFile: true,
         url: '../moban_new_md.html?md=../../context/travelblog/first_travelblog_test_md.md',
         category: 'notes',
         category_zh: '旅行见闻',

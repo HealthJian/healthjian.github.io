@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="../../css/blog-post.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -168,10 +169,7 @@ function example() {
                         </div>
                         
                         <!-- 图片示例（如果需要） -->
-                        <div class="image-container">
-                            <img src="../../images/example.jpg" alt="示例图片" class="article-image">
-                            <p class="image-caption" data-en="Example Image" data-zh="示例图片">示例图片</p>
-                        </div>
+
                     </section>
                     
                     <!-- 第三部分 -->
@@ -257,7 +255,7 @@ function example() {
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化代码高亮
-            hljs.highlightAll();
+            window.hljs?.highlightAll();
         });
     </script>
     <script src="../../js/main.js"></script>

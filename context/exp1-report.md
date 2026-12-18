@@ -71,22 +71,22 @@
 
 *   **基本信息**: 打印了数据的基本统计描述（如均值、标准差、分位数）和信息（数据类型、非空值数量）。确认了数据没有缺失值。
 *   **特征分布**: 使用 `seaborn` 和 `matplotlib` 可视化了所有 13 个特征以及目标变量 `MEDV` 的分布直方图。具体可参见下图：
-    ![特征分布](exp1/output/features_distribution.png)
+    ![特征分布](../images/blog/machinelearning/boston/output/features_distribution.png)
     *分析*：从特征分布图中可以看出，许多特征并非理想的正态分布。例如 `CRIM`（犯罪率）、`ZN`（大面积住宅比例）、`B`（非裔美国人比例）呈现明显的右偏（正偏态），意味着大部分城镇这些指标的值较低，少数城镇的值很高。`CHAS`（是否临河）是一个二元变量。目标变量 `MEDV`（房价中位数）的分布相对接近正态分布，但尾部可能存在一些高价房产，且在最高值附近（50k美元）有截断现象（意味着部分房价可能超过了记录上限）。了解这些分布有助于选择合适的数据转换方法（如对数变换）或对模型选择提供参考。
-    ![目标变量分布](exp1/output/target_distribution.png)
+    ![目标变量分布](../images/blog/machinelearning/boston/output/target_distribution.png)
     *分析*：目标变量 `MEDV` 的分布图更清晰地显示了其近似正态的特性，但如上所述，在 50k 美元处有一个明显的峰值，这可能是数据收集时的上限或截断点，处理时需要注意。
     这有助于了解每个变量的分布形态（如是否偏态）。
 *   **相关性分析**:
     *   计算了所有变量之间的皮尔逊相关系数，并通过热力图进行可视化：
-      ![相关性矩阵热力图](exp1/output/correlation_matrix.png)
+      ![相关性矩阵热力图](../images/blog/machinelearning/boston/output/correlation_matrix.png)
       *分析*：热力图直观展示了变量间的线性相关强度。颜色越红表示正相关越强，越蓝表示负相关越强。可以看到 `RAD`（高速公路便利指数）和 `TAX`（税率）之间存在非常强的正相关（接近 0.9），表明存在多重共线性问题，这可能会影响线性模型的系数解释和稳定性。此外，`NOX`（一氧化氮浓度）与 `INDUS`（非商业用地比例）、`AGE`（老房比例）等也呈现较强的正相关。与目标变量 `MEDV` 相关性方面，`RM`（房间数）呈现最强的正相关，而 `LSTAT`（低收入阶层比例）呈现最强的负相关。
       这有助于识别特征之间的多重共线性以及特征与目标变量的关系。
     *   特别绘制了所有特征与目标变量 `MEDV` 的相关性条形图：
-      ![特征与目标变量相关性](exp1/output/correlation_with_target.png)
+      ![特征与目标变量相关性](../images/blog/machinelearning/boston/output/correlation_with_target.png)
       *分析*：此图更清晰地排序和量化了各个特征与 `MEDV` 的线性相关性。可以看出，`RM` 的正相关性最高，其次是 `ZN`。负相关性最强的是 `LSTAT`，其次是 `PTRATIO`（师生比）、`INDUS`、`TAX`、`NOX`、`CRIM` 和 `AGE`。这为初步的特征选择提供了依据，`RM` 和 `LSTAT` 是预测房价的最重要线性特征。
       分析显示，`RM`（每栋住宅的平均房间数）与房价呈正相关，而 `LSTAT`（低收入人群比例）与房价呈显著负相关，这两个特征对房价的影响最大。
     *   绘制了相关性最高的几个特征（如 `RM`, `LSTAT`）与 `MEDV` 之间的散点图：
-      ![高相关性特征与目标变量散点图](exp1/output/features_vs_target.png)
+      ![高相关性特征与目标变量散点图](../images/blog/machinelearning/boston/output/features_vs_target.png)
       *分析*：散点图进一步揭示了特征与目标变量的关系形态。
         - `RM` vs `MEDV` 的散点图大致呈现出清晰的线性正相关趋势：房间数量越多，房价中位数越高。但也存在一些离群点，且在高 `RM` 值区域，关系似乎不完全是线性的。
         - `LSTAT` vs `MEDV` 的散点图显示了明显的负相关关系，但这种关系可能不是严格线性的，更像是曲线关系：随着低收入人群比例的增加，房价中位数下降，且下降速度在 `LSTAT` 较低时更快。
@@ -190,7 +190,7 @@ FUNCTION feature_engineering(train_data, test_data):
         其中 \( \bar{y} \) 是目标变量的平均值，RSS 是残差平方和，TSS (Total Sum of Squares) 是总平方和。
 *   **交叉验证**: 为了获得对模型泛化能力更可靠的估计，脚本对每个模型在完整的（处理后的）训练数据集上进行了 5 折交叉验证 (`cross_val_score`)。过程是：将训练数据分成 5 个互斥的子集（折），轮流使用其中 4 折作为训练集，剩下 1 折作为验证集，重复 5 次，最后将 5 次的评估结果（如负均方误差）平均，得到交叉验证得分。这有助于评估模型的稳定性和避免因单次训练/验证集划分带来的偶然性。
 *   **模型比较**: 脚本计算了每个模型在验证集上的 RMSE 和 R²，并将这些结果打印到终端输出中。同时，生成了一个条形图用于直观比较各模型在验证集上的 RMSE，便于选出表现最佳的模型：
-    ![模型性能比较](exp1/output/model_comparison.png)
+    ![模型性能比较](../images/blog/machinelearning/boston/output/model_comparison.png)
 
 ## 5. 超参数调优与特征重要性 (可能步骤)
 
@@ -198,7 +198,7 @@ FUNCTION feature_engineering(train_data, test_data):
 
 *   **超参数调优**: 对于表现最好的模型（例如 XGBoost 或随机森林），可能会使用 `GridSearchCV` 或类似方法，结合交叉验证来寻找最优的超参数组合（如树的数量、深度、学习率等），以进一步提升模型性能。
 *   **特征重要性分析**: 对于最终选定的模型（特别是树模型如随机森林、梯度提升树、XGBoost），脚本会提取并可视化特征的重要性得分：
-    ![特征重要性](exp1/output/feature_importance.png)
+    ![特征重要性](../images/blog/machinelearning/boston/output/feature_importance.png)
     这有助于理解哪些特征对房价预测贡献最大，为模型解释和未来可能的特征选择提供依据。线性模型的系数也可以用来分析特征影响。
 
 ## 6. 预测与结果生成
@@ -206,7 +206,7 @@ FUNCTION feature_engineering(train_data, test_data):
 *   **最终模型训练**: 使用找到的最优超参数（如果进行了调优）在**全部**处理后的训练数据上重新训练选定的最佳模型。
 *   **测试集预测**: 使用训练好的最终模型对处理后的测试数据集 (`test_scaled_df`) 进行预测，得到测试集样本的预测房价。
 *   **预测效果可视化**: 为了更直观地评估最终模型的预测性能，可以将预测值与真实值（如果在验证集上评估）进行散点图对比：
-    ![预测值 vs 真实值](exp1/output/actualpricevspredictedprice.png)
+    ![预测值 vs 真实值](../images/blog/machinelearning/boston/output/actualpricevspredictedprice.png)
     *分析*：理想情况下，散点图中的点应紧密围绕在对角线（y=x）周围，表明预测值与真实值高度一致。如果点偏离对角线较远，则表示预测误差较大。观察此图可以判断模型在不同价格区间的预测表现，是否存在系统性的高估或低估。
 *   **结果提交**: 将对测试集的预测结果保存为 CSV 文件，路径为 `output/submission.csv`，其格式遵循 `data/exp1/sample.csv` 的要求。
 
@@ -252,13 +252,13 @@ graph TD
     D -- 对于每个模型 m ---> G(在训练集 X_train, y_train 上训练模型 m);
     G --> H(在验证集 X_val 上进行预测);
     H --> I[计算验证集 RMSE_val 和 R2_val];
-    I --> J{存储评估结果 (RMSE_cv, RMSE_val, R2_val)};
+    I --> J{"存储评估结果 (RMSE_cv, RMSE_val, R2_val)"};
     J --> D;
     D -- 遍历结束 --> K(比较各模型验证集 RMSE_val);
     K --> L[可视化模型比较结果];
     L --> M[结束];
 
-    subgraph 模型列表 M
+    subgraph models["模型列表 M"]
         direction LR
         M1[线性回归]
         M2[岭回归]

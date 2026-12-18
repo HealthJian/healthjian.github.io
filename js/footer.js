@@ -8,7 +8,7 @@
     { path: 'pages/blog.html', zh: '博客', en: 'Blog' },
     { path: 'pages/categories.html', zh: '分类', en: 'Categories' },
     { path: 'pages/about.html', zh: '关于', en: 'About' },
-    { path: 'resume/resume.html', zh: '简历', en: 'Resume' },
+    { path: 'resume/src/common.html', zh: '简历', en: 'Resume' },
     { path: 'pages/project/project.html', zh: '项目', en: 'Projects' },
     { path: 'pages/project/personalgallery.html', zh: '图集', en: 'Gallery' },
     { path: 'pages/links.html', zh: '链接', en: 'Links' },
