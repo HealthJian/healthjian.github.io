@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css" id="hljs-light">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css" id="hljs-dark" disabled>
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     
     <!-- Markdown解析库 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/2.1.3/marked.min.js"></script>
@@ -1354,6 +1354,7 @@
     <script src="../../js/travelblog-posts-data.js"></script>
     
     <!-- Markdown渲染器 -->
+    <script src="../../js/vendor/purify.min.js"></script>
     <script src="blogjs_markdown/markdown-renderer.js"></script>
     <script src="../../js/leisure-markdown.js"></script>
     
@@ -1509,50 +1510,6 @@
             };
         }
 
-        async function mdFileExists(url) {
-            try {
-                let r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
-                if (r.ok) return true;
-                r = await fetch(url, { cache: 'no-cache' });
-                return r.ok;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        /**
-         * 根据语言解析要加载的 md 路径：
-         * - xxx_zh.md <-> xxx_en.md
-         * - 无后缀对时：英文优先 xxx_en.md；中文优先 xxx_zh.md（存在才用），否则原文件
-         */
-        async function resolveMarkdownPathForLanguage(basePath, lang) {
-            if (!basePath) return basePath;
-            const zhNumPair = basePath.match(/^(.+)_zh(_\d+)\.md$/i);
-            if (zhNumPair) {
-                return lang === 'zh' ? basePath : zhNumPair[1] + '_en' + zhNumPair[2] + '.md';
-            }
-            const enNumPair = basePath.match(/^(.+)_en(_\d+)\.md$/i);
-            if (enNumPair) {
-                return lang === 'en' ? basePath : enNumPair[1] + '_zh' + enNumPair[2] + '.md';
-            }
-            const zhPair = basePath.match(/^(.+)_zh\.md$/i);
-            if (zhPair) {
-                return lang === 'zh' ? basePath : zhPair[1] + '_en.md';
-            }
-            const enPair = basePath.match(/^(.+)_en\.md$/i);
-            if (enPair) {
-                return lang === 'en' ? basePath : enPair[1] + '_zh.md';
-            }
-            if (lang === 'en') {
-                const enTry = basePath.replace(/\.md$/i, '_en.md');
-                if (enTry !== basePath && await mdFileExists(enTry)) return enTry;
-                return basePath;
-            }
-            const zhTry = basePath.replace(/\.md$/i, '_zh.md');
-            if (zhTry !== basePath && await mdFileExists(zhTry)) return zhTry;
-            return basePath;
-        }
-
         window.addEventListener('sitewide-language-change', async function() {
             if (!markdownRenderer || !mdBaseFromUrl) return;
             await loadAndRenderMarkdown();
@@ -1679,20 +1636,21 @@
                 showLoadingState();
 
                 const lang = getCurrentLang();
-                let path = await resolveMarkdownPathForLanguage(mdBaseFromUrl, lang);
-                let markdownText;
-
-                try {
-                    markdownText = await markdownRenderer.loadMarkdownFile(path);
-                    currentMarkdownFile = path;
-                } catch (primaryErr) {
-                    if (path !== mdBaseFromUrl) {
-                        markdownText = await markdownRenderer.loadMarkdownFile(mdBaseFromUrl);
-                        currentMarkdownFile = mdBaseFromUrl;
-                    } else {
-                        throw primaryErr;
-                    }
+                const article = await markdownRenderer.loadTranslation(mdBaseFromUrl, lang);
+                const markdownText = article.text;
+                currentMarkdownFile = article.path;
+                const content = document.getElementById('markdown-content');
+                let notice = document.getElementById('translation-note');
+                if (!notice) {
+                    notice = document.createElement('p');
+                    notice.id = 'translation-note';
+                    notice.setAttribute('role', 'status');
+                    content.before(notice);
                 }
+                notice.hidden = !article.fallback;
+                notice.textContent = article.fallback
+                    ? (lang === 'en' ? 'English translation unavailable. Showing the original Chinese article.' : '暂无中文译文，以下为英文原文。')
+                    : '';
 
                 const result = await markdownRenderer.renderMarkdown(
                     markdownText,
@@ -1752,7 +1710,7 @@
             content.innerHTML = `
                 <div class="error-container">
                     <h3><i class="fas fa-exclamation-triangle"></i> ${currentLang === 'en' ? 'Error' : '错误'}</h3>
-                    <p>${errorText}</p>
+                    <p>${markdownRenderer.escapeHtml(errorText)}</p>
                     <p>${currentLang === 'en' ? 'Please check the file path or try again later.' : '请检查文件路径或稍后重试。'}</p>
                 </div>
             `;

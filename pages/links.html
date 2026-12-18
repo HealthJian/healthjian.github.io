@@ -14,7 +14,18 @@
     <link rel="stylesheet" href="../css/links-enhanced-final.css">
     <link rel="stylesheet" href="../css/footer-enhanced.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .apply-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .apply-container > *, .apply-intro > *, .apply-container .step > div { min-width: 0; }
+        .apply-container .code-box pre { max-width: 100%; overflow-x: auto; }
+        @media (max-width: 850px) {
+            .apply-container { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+            .apply-intro > div, .apply-container > div:last-child { padding: 18px 14px !important; }
+            .apply-container input, .apply-container select, .apply-container textarea { min-width: 0; max-width: 100%; }
+            .apply-container .form-actions { flex-wrap: wrap; }
+        }
+    </style>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -81,7 +92,7 @@
                 <span>申请友链</span>
             </h2>
             
-            <div class="apply-container" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div class="apply-container" style="display:grid;gap:24px;">
                 <!-- 左列：我的信息 + 步骤 -->
                 <div class="apply-intro" style="display:flex;flex-direction:column;gap:20px;">
                     <div style="background:var(--card-background,#fff);border-radius:var(--border-radius,12px);padding:24px 28px;border:1px solid rgba(0,122,255,0.12);box-shadow:0 4px 20px rgba(0,122,255,0.06);">
@@ -575,7 +586,7 @@
     <script src="../js/theme.js"></script>
     <script src="../js/language.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/interaction.js"></script> <!-- 添加交互效果JS文件 -->
+
     <script>
         // 分类标签切换
         document.addEventListener('DOMContentLoaded', function() {

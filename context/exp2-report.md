@@ -71,24 +71,24 @@
 *   **特征相关性分析**:
     *   计算了 30 个数值特征之间的皮尔逊相关系数。为了避免单个大型热力图信息密度过高，将特征按度量类型（Mean, SE, Worst）分为三组，分别绘制相关性热力图：
         *   **Mean 特征相关性 (`exp2/output/correlation_heatmap_mean.png`)**:
-            ![Mean 特征相关性热力图](exp2/output/correlation_heatmap_mean.png)
+            ![Mean 特征相关性热力图](../images/blog/machinelearning/svm/output/correlation_heatmap_mean.png)
             *分析*: `radius_mean`, `perimeter_mean`, `area_mean` 之间以及 `concavity_mean`, `concave points_mean` 之间存在强正相关。
         *   **SE 特征相关性 (`exp2/output/correlation_heatmap_se.png`)**:
-            ![SE 特征相关性热力图](exp2/output/correlation_heatmap_se.png)
+            ![SE 特征相关性热力图](../images/blog/machinelearning/svm/output/correlation_heatmap_se.png)
             *分析*: SE 特征内部也存在类似的相关性模式，如 `radius_se`, `perimeter_se`, `area_se` 强相关。
         *   **Worst 特征相关性 (`exp2/output/correlation_heatmap_worst.png`)**:
-            ![Worst 特征相关性热力图](exp2/output/correlation_heatmap_worst.png)
+            ![Worst 特征相关性热力图](../images/blog/machinelearning/svm/output/correlation_heatmap_worst.png)
             *分析*: Worst 特征同样显示出组内强相关性，如 `radius_worst`, `perimeter_worst`, `area_worst`。
     *   *总体评价*: 分组热力图清晰展示了特征组内部的高度相关性，提示了潜在的多重共线性问题。
 
 *   **特征分布分析**:
     *   为了比较不同诊断结果下特征的分布，绘制了前 10 个 Mean 特征的小提琴图。由于原始特征尺度差异大，**绘图时对特征值进行了标准化处理**。
-        ![特征分布小提琴图 (标准化值)](exp2/output/feature_distribution_violinplot.png)
+        ![特征分布小提琴图 (标准化值)](../images/blog/machinelearning/svm/output/feature_distribution_violinplot.png)
         *分析*: 标准化后的小提琴图清晰显示，对于大多数 Mean 特征，恶性肿瘤样本（salmon色）的分布中位数和整体范围通常高于良性肿瘤样本（skyblue色），表明这些特征具有良好的区分潜力。
 
 *   **降维可视化 (PCA)**:
     *   使用主成分分析 (PCA) 将 30 维特征降到 2 维进行可视化。
-        ![PCA 降维可视化](exp2/output/pca_visualization.png)
+        ![PCA 降维可视化](../images/blog/machinelearning/svm/output/pca_visualization.png)
         *分析*: 图中显示，即使在二维空间中，良性（绿点）和恶性（红方块）样本也表现出较好的可分离性，说明数据内部结构适合分类任务。前两个主成分解释了相当一部分数据方差（具体比例在运行时输出）。
 
 ## 3. SVM 数学原理
@@ -167,9 +167,9 @@ SVM 的目标是**最大化这个间隔**，这等价于**最小化 \(\|w\|^2\)*
 *   **核函数性能比较**:
     *   脚本分别训练了使用四种核函数的 SVM 模型，并在测试集上计算了性能指标。
     *   绘制了 ROC 曲线图和准确率比较图：
-        ![不同核函数的 ROC 曲线](exp2/output/roc_curves.png)
+        ![不同核函数的 ROC 曲线](../images/blog/machinelearning/svm/output/roc_curves.png)
         *分析*: 所有核函数的 AUC 值都远高于 0.5，表明 SVM 的有效性。RBF 和 Linear 核的 AUC 通常最高，曲线最靠近左上角。
-        ![不同核函数的准确率比较](exp2/output/accuracy_comparison.png)
+        ![不同核函数的准确率比较](../images/blog/machinelearning/svm/output/accuracy_comparison.png)
         *分析*: 条形图显示 RBF 和 Linear 核的准确率通常最高，显著优于 Poly 和 Sigmoid 核。脚本根据准确率选择最佳核函数进行后续优化。
 
 ### 5.3 核函数性能比较
@@ -201,7 +201,7 @@ SVM 的目标是**最大化这个间隔**，这等价于**最小化 \(\|w\|^2\)*
 使用这些最优参数在完整训练集上重新训练 RBF-SVM 模型，并在测试集上进行评估：
 
 *   **混淆矩阵**:
-    ![优化后模型的混淆矩阵](exp2/output/confusion_matrix.png)
+    ![优化后模型的混淆矩阵](../images/blog/machinelearning/svm/output/confusion_matrix.png)
     *分析*: 混淆矩阵清晰地展示了最终模型在测试集上的表现。特别关注左下角的假阴性 (FN) 数量，即恶性被误判为良性。优化后的 SVM 在此数据集上通常能将 FN 控制在很低的水平（例如，`result_summary.md` 显示的运行中可能只有 1-2 个 FN）。
 *   **分类报告**: 脚本运行时输出到控制台的分类报告提供了详细的性能指标。根据 `result_summary.md` 记录的一次典型运行结果：
     ```

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · HealthJian</title>
+<link rel="icon" href="/images/favicon.ico">
+<style>
+:root{color-scheme:light dark;--bg:#faf6ee;--ink:#23242b;--muted:#62606c;--accent:#2459ac}
+:root.dark{--bg:#171822;--ink:#faf7ef;--muted:#c4bfdd;--accent:#a9caff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{display:grid;justify-items:center;align-content:center;text-align:center;min-height:95svh;padding:0 20px}
+img{width:140px;height:140px;object-fit:contain}strong{letter-spacing:.18em;margin-top:18px}
+h1{margin:8px 0;font-size:clamp(26px,5vw,42px)}p{margin:0 0 28px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}a{color:var(--accent);padding:10px 18px;border:1px solid;border-radius:24px;text-decoration:none}
+a:first-child{background:var(--ink);color:var(--bg)}a:hover{text-decoration:underline}
+</style>
+<script>
+try {
+ const theme = localStorage.getItem('theme');
+ document.documentElement.classList.toggle('dark', theme ? theme === 'dark-mode' : matchMedia('(prefers-color-scheme: dark)').matches);
+ if (localStorage.getItem('language') === 'en') document.documentElement.lang = 'en';
+} catch {}
+</script>
+</head>
+<body>
+<main>
+<img src="/images/catcat.avif" alt="">
+<strong>HEALTHJIAN　/　404</strong>
+<h1 data-en="Page not found">没有找到这个页面</h1>
+<p data-en="The link may be outdated. Try the blog index to find the article.">链接可能已失效，你可以从博客列表重新查找文章。</p>
+<nav><a href="/" data-en="Home">返回首页</a><a href="/pages/blog.html" data-en="Browse articles">浏览文章</a></nav>
+</main>
+<script>
+if (document.documentElement.lang === 'en') {
+ document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
+}
+</script>
+</body>
+</html>
