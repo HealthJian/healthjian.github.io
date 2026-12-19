@@ -7,7 +7,7 @@
     <title>更新日志 - HealthJian的博客</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dark-mode.css">
-    <link rel="stylesheet" href="../css/changelog.css?v=2.2.0">
+    <link rel="stylesheet" href="../css/changelog.css?v=2.3.0">
     <link rel="stylesheet" href="../css/github-calendar.css">
     <link rel="stylesheet" href="../css/footer-enhanced.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -123,6 +123,35 @@
             <p data-en="A history of changes to this site." data-zh="每一次更新，都记录在这里。">每一次更新，都记录在这里。</p>
         </section>
 
+        <section id="journey-intro" data-changelog-view-panel="journey" hidden>
+            <div class="journey-copy">
+                <div class="kicker">HEALTHJIAN　/　TIMELINE</div>
+                <h1 data-zh="时光之旅" data-en="Journey">时光之旅</h1>
+                <p id="journey-range"></p>
+            </div>
+            <svg viewBox="0 0 640 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+                <defs>
+                    <linearGradient id="haze"><stop stop-color="white" stop-opacity="0"/><stop offset=".42" stop-color="white"/></linearGradient>
+                    <mask id="land"><rect width="640" height="200" fill="url(#haze)"/></mask>
+                    <path id="pine" d="M0 0l-6 15h3l-6 10h5l-8 13H12L4 25h5L3 15h3Z"/>
+                </defs>
+                <g mask="url(#land)">
+                    <circle cx="429" cy="78" r="56" fill="#f5ba6b" opacity=".15"/>
+                    <circle cx="429" cy="78" r="39" fill="var(--sun)"/>
+                    <path fill="none" stroke="var(--ridge)" stroke-width="2" d="M282 52q7-2 13 6 2-7 11-9m13-13q6 0 9 4 4-6 11-6m-16 33q5-1 8 3 3-5 8-6"/>
+                    <path fill="var(--far)" d="M0 155L120 106 141 115 251 62 313 96 337 89 411 123 519 54 598 93 640 78V200H0Z"/>
+                    <path fill="var(--middle)" d="M0 149L135 125 186 96 259 128 343 94 419 141 464 122 490 128 596 73 640 90V200H0Z"/>
+                    <path fill="var(--ridge)" d="M0 115Q146 105 272 150T525 141L640 100V200H0Z"/>
+                    <path fill="#d7eee0" opacity=".85" d="M416 152Q502 156 407 166T468 182L528 200H412Q432 188 383 180T395 165Q483 156 416 152"/>
+                    <g fill="var(--close)">
+                        <path d="M0 133Q96 110 256 171L368 200H0ZM640 120Q567 125 489 165L451 175 513 200H640Z"/>
+                        <use href="#pine" x="218" y="123"/><use href="#pine" x="194" y="117"/>
+                        <use href="#pine" transform="translate(584 65) scale(2)"/><use href="#pine" transform="translate(617 37) scale(2.6)"/>
+                        <use href="#pine" transform="translate(546 98) scale(1.45)"/><use href="#pine" x="518" y="119"/>
+                    </g>
+                </g>
+            </svg>
+        </section>
         <nav class="changelog-view-switch" role="tablist" aria-label="更新日志页面视图">
             <button type="button" class="changelog-view-tab active" data-changelog-view="logs" role="tab" aria-selected="true">
                 <i class="fas fa-list-ul" aria-hidden="true"></i>
@@ -192,6 +221,20 @@
         </section>
 
         <section class="changelog-timeline" data-changelog-view-panel="logs">
+            <div class="timeline-item" id="v2-3-0">
+                <div class="timeline-date">2026-12-19</div>
+                <div class="timeline-content">
+                    <span class="release-version">V2.3.0</span>
+                    <h2 data-zh="时光之旅改版与首页介绍更新" data-en="A new Journey and a Markdown introduction">时光之旅改版与首页介绍更新</h2>
+                    <p data-zh="从 2024 年的第一条记录出发，按年份浏览博客的变化。首页介绍也有了独立的写作空间。" data-en="Explore the blog year by year, starting in 2024. The homepage introduction now has its own Markdown file.">从 2024 年的第一条记录出发，按年份浏览博客的变化。首页介绍也有了独立的写作空间。</p>
+                    <ul>
+                        <li><strong data-zh="时光之旅" data-en="Journey">时光之旅</strong><span data-zh="按年份回看网站变化，也可以从第一篇日志开始，按时间顺序读到今天。" data-en="Browse by year or start at the earliest entry and read forward.">按年份回看网站变化，也可以从第一篇日志开始，按时间顺序读到今天。</span></li>
+                        <li><strong data-zh="小屏阅读" data-en="Small screens">小屏阅读</strong><span data-zh="时间线改为纵向排列。展开感兴趣的记录即可阅读完整内容，无需横向拖动。" data-en="Expand any entry to read the full details in a vertical timeline without sideways scrolling.">时间线改为纵向排列。展开感兴趣的记录即可阅读完整内容，无需横向拖动。</span></li>
+                        <li><strong data-zh="首页介绍" data-en="Homepage introduction">首页介绍</strong><span data-zh="中英文介绍改由同一份 Markdown 文件维护，支持标题、列表、引用和链接。没有英文版时保留中文原文。" data-en="One Markdown file holds both languages, with headings, lists, quotes and links. A missing English section falls back to Chinese.">中英文介绍改由同一份 Markdown 文件维护，支持标题、列表、引用和链接。没有英文版时保留中文原文。</span></li>
+                        <li><strong data-zh="加载体验" data-en="Loading">加载体验</strong><span data-zh="文章标题和正文同步更新，列表与正文加载期间预留阅读空间，减少内容跳动。" data-en="The reader updates the title with the article and reserves space while the list and article load.">文章标题和正文同步更新，列表与正文加载期间预留阅读空间，减少内容跳动。</span></li>
+                    </ul>
+                </div>
+            </div>
             <div class="timeline-item" id="v2-2-0">
                 <div class="timeline-date">2026-12-19</div>
                 <div class="timeline-content">
@@ -1125,30 +1168,13 @@
         </section>
 
         <!-- 时间大事轴 -->
-        <section class="milestone-timeline-section" data-changelog-view-panel="journey" hidden>
-            <div class="milestone-header">
-                <h2 data-en="Journey Through Time" data-zh="时光之旅">时光之旅</h2>
-                <p data-en="A nostalgic journey through our milestones" data-zh="一段怀旧的里程碑之旅">一段怀旧的里程碑之旅</p>
+        <section id="journey" data-changelog-view-panel="journey" hidden>
+            <div class="journey-tools">
+                <div class="journey-years" role="group" aria-label="年份 / Year"></div>
+                <button type="button" class="journey-order"></button>
             </div>
-            <div class="milestone-timeline-container">
-                <div class="milestone-timeline-wrapper">
-                    <div class="milestone-timeline" id="milestoneTimeline">
-                        <!-- 时间轴节点将通过JavaScript动态生成 -->
-                    </div>
-                </div>
-                <div class="milestone-navigation">
-                    <button class="milestone-nav-btn milestone-prev" id="milestonePrev" aria-label="Previous">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button class="milestone-nav-btn milestone-next" id="milestoneNext" aria-label="Next">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-                <div class="milestone-scroll-indicator">
-                    <span data-en="Swipe to explore" data-zh="左右滑动探索">左右滑动探索</span>
-                    <i class="fas fa-arrows-alt-h"></i>
-                </div>
-            </div>
+            <ol class="journey-list"></ol>
+            <button type="button" class="journey-more"></button>
         </section>
         <!-- 评论 / 问答区 (Giscus) -->
         <section class="changelog-comments-section" data-changelog-view-panel="feedback" hidden>
@@ -1238,7 +1264,7 @@
     <script src="../js/theme.js"></script>
     <script src="../js/language.js"></script>
     <script src="../js/github-calendar.js?v=2.2.0"></script>
-    <script src="../js/changelog.js?v=2.2.0"></script>
+    <script src="../js/changelog.js?v=2.3.0"></script>
     <script src="../js/footer.js"></script>
 </body>
 </html>
