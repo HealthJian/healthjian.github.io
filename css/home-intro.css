@@ -1,0 +1,24 @@
+/* Keep the existing handwritten identity and the homepage particle backdrop. */
+.hero-bio-section {padding:40px clamp(14px,4vw,32px);margin-top:-30px}
+#home-intro {
+  max-width:900px;margin:auto;padding:clamp(19px,3vw,36px);
+  background:rgba(255,255,255,.55);border:1px solid #748da228;border-radius:18px;
+  backdrop-filter:blur(10px);
+}
+.dark-mode #home-intro {background:rgba(255,255,255,.095);border-color:#d0e9ff20}
+#home-intro .digital-garden {
+  white-space:normal;word-break:normal;overflow-wrap:anywhere;letter-spacing:.025em;
+  font:clamp(16px,1.26vw,18px)/1.95 Chewy,'ZCOOL KuaiLe','Microsoft YaHei',sans-serif;
+}
+#home-intro .digital-garden[lang=en] {font:clamp(16px,1.26vw,18px)/1.8 system-ui,sans-serif}
+#home-intro .digital-garden[aria-busy=true] {min-height:42vh}
+#home-intro p {margin:0 0 1em}
+#home-intro [lang=zh] > p {text-indent:2em}
+#home-intro :last-child {margin-bottom:0}
+#home-intro :is(h1,h2,h3,h4,h5,h6) {line-height:1.45;text-align:left;color:inherit;margin:1.2em 0 .5em}
+#home-intro :first-child {margin-top:0}
+#home-intro :is(ol,ul) {padding-inline-start:1.5em;margin-bottom:1em}
+#home-intro blockquote {color:inherit;border-color:#479a91;font-style:normal}
+#home-intro pre {overflow:auto;padding:12px;background:#748da21c}
+#home-intro a {color:inherit;text-underline-offset:4px;text-decoration:underline}
+#home-intro hr {margin:1.5em 0;border:0;border-top:1px solid #819db555}

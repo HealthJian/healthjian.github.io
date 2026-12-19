@@ -87,447 +87,73 @@
     opacity: 0.8;
 }
 
-/* 时间大事轴样式 */
-.milestone-timeline-section {
-    max-width: 1400px;
-    margin: 80px auto 60px;
-    padding: 0 20px;
-    position: relative;
+/* Journey shares the release palette and follows the document's natural scroll. */
+#journey-intro {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+  min-height:186px;margin:24px 0 20px;border-radius:22px;background:#e6f1ec;
+  --sun:#f5b768;--far:#b7d8cf;--middle:#7fb8ab;--ridge:#458d83;--close:#20645e;
 }
-
-.milestone-header {
-    text-align: center;
-    margin-bottom: 50px;
-    position: relative;
-    padding-bottom: 30px;
+.dark-mode #journey-intro {
+  background:#182e32;--sun:#ffe2a0;--far:#426267;--middle:#315559;--ridge:#20605c;--close:#103d3c;
 }
-
-.milestone-header::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--timeline-accent-color), transparent);
-    border-radius: 3px;
+#journey-intro svg {position:absolute;bottom:0;right:0;width:66%;z-index:-1}
+.journey-copy {padding:28px 4%}
+.journey-copy h1 {font-size:clamp(32px,4vw,46px);line-height:1.3;letter-spacing:-.04em;color:var(--ink);margin:8px 0}
+#journey-range {font-size:15px;font-variant-numeric:tabular-nums;white-space:pre-wrap;color:var(--quiet);margin:0}
+.journey-tools,.journey-years {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.journey-tools {justify-content:space-between;margin:24px 0 16px}
+#journey button {
+  border:1px solid var(--edge);background:var(--surface);color:var(--quiet);font-size:14px;
+  font-weight:600;border-radius:24px;min-height:40px;padding:7px 18px;
 }
-
-.milestone-header h2 {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-    background: linear-gradient(135deg, var(--timeline-accent-color), var(--timeline-secondary-color));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-weight: 600;
+#journey .journey-order {background:none;border-color:transparent;padding-inline:6px;color:var(--accent)}
+#journey button:is(:hover,[aria-pressed=true]) {background:var(--wash);border-color:var(--accent);color:var(--accent)}
+.journey-list,.journey-list>li {list-style:none;margin:0;padding:0}
+.journey-list>li {display:grid;position:relative;grid-template-columns:160px minmax(0,1fr);padding-bottom:16px}
+.journey-list time {font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--quiet);margin:25px 0 0 6px}
+.journey-list>li:not(:last-child)::before {content:"";position:absolute;left:131px;top:36px;height:100%;border-left:1px solid var(--edge)}
+.journey-list time::before {
+  content:"";position:absolute;left:125px;top:30px;width:9px;height:9px;border:2px solid var(--accent);
+  background:var(--paper);border-radius:50%;box-sizing:content-box;z-index:1
 }
-
-.milestone-header p {
-    font-size: 1.2rem;
-    color: var(--text-color);
-    opacity: 0.8;
-    font-weight: 300;
+.journey-list>li:first-child time::before,.journey-list>li:has([open]) time::before {background:var(--accent);box-shadow:0 0 0 5px var(--wash)}
+.journey-list details {background:var(--surface);border:1px solid var(--edge);border-radius:18px;overflow-wrap:anywhere}
+.journey-list details:is(:hover,[open]) {border-color:var(--accent)}
+.journey-list summary {cursor:pointer;position:relative;list-style:none;padding:22px 70px 22px 26px;border-radius:inherit}
+.journey-list summary::-webkit-details-marker {display:none}
+.journey-list summary::after {
+  content:"+";position:absolute;top:20px;right:20px;display:grid;place-items:center;width:32px;height:32px;
+  font:400 22px/1 system-ui;background:var(--wash);border-radius:50%;color:var(--accent)
 }
-
-.milestone-timeline-container {
-    position: relative;
-    padding: 40px 60px;
-    background: var(--card-background);
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(var(--timeline-accent-color-rgb), 0.1);
-    overflow: hidden;
+.journey-list [open] summary::after {content:"−"}
+.journey-list h2 {font-size:clamp(18px,2vw,21px);font-weight:650;color:var(--ink);line-height:1.45;margin:0}
+.journey-list small {display:inline-block;vertical-align:middle;padding:4px 8px;background:var(--wash);color:var(--accent);border-radius:6px;font:700 13px/1.3 system-ui;margin:0 12px 3px 0}
+.journey-list p,.journey-list ul {color:var(--quiet);font-size:15px;line-height:1.8;margin:8px 0 0}
+.journey-list ul {padding:15px 0 18px 20px;margin:0 26px;border-top:1px solid var(--edge)}
+.journey-list ul li {margin:6px 0}
+.journey-list strong {color:var(--ink);margin-right:5px}
+.journey-list li::marker {color:var(--accent)}
+.journey-more:not([hidden]) {display:block;margin:6px auto}
+@media(max-width:700px){
+  #journey-intro {min-height:153px;margin:14px 0;border-radius:16px}
+  #journey-intro svg {width:76%}
+  .journey-copy {padding:18px 16px 36px}
+  #journey-range {font-size:13px}
+  .journey-tools {margin:14px 0 12px;gap:4px}
+  .journey-years {gap:4px}
+  #journey button {padding:6px 10px;font-size:13px}
+  #journey .journey-order {margin-left:auto}
+  .journey-list>li {display:block;padding:0 0 18px 21px}
+  .journey-list time {display:block;margin:0 0 8px;font-size:14px}
+  .journey-list time::before {left:1px;top:6px;width:7px;height:7px}
+  .journey-list>li:not(:last-child)::before {left:6px;top:12px}
+  .journey-list summary {padding:16px}
+  .journey-list h2 {padding-right:32px}
+  .journey-list small {display:table;margin-bottom:9px}
+  .journey-list summary::after {top:13px;right:12px}
+  .journey-list ul {margin-inline:16px}
 }
-
-.milestone-timeline-wrapper {
-    position: relative;
-    overflow: hidden;
-    margin: 0 -20px;
-    padding: 20px 0;
-    min-height: 300px;
-}
-
-.milestone-timeline {
-    display: flex;
-    gap: 40px;
-    padding: 20px 40px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(var(--timeline-accent-color-rgb), 0.3) transparent;
-    -webkit-overflow-scrolling: touch;
-    cursor: grab;
-    min-height: 300px;
-    align-items: stretch;
-}
-
-.milestone-timeline:active {
-    cursor: grabbing;
-}
-
-.milestone-timeline::-webkit-scrollbar {
-    height: 8px;
-}
-
-.milestone-timeline::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 10px;
-}
-
-.milestone-timeline::-webkit-scrollbar-thumb {
-    background: rgba(var(--timeline-accent-color-rgb), 0.3);
-    border-radius: 10px;
-    transition: background 0.3s ease;
-}
-
-.milestone-timeline::-webkit-scrollbar-thumb:hover {
-    background: rgba(var(--timeline-accent-color-rgb), 0.5);
-}
-
-.milestone-item {
-    flex: 0 0 320px;
-    min-width: 320px;
-    position: relative;
-    padding: 30px 25px;
-    background: linear-gradient(135deg, 
-        rgba(var(--timeline-accent-color-rgb), 0.05), 
-        rgba(var(--timeline-secondary-color-rgb), 0.05));
-    border-radius: 16px;
-    border: 2px solid rgba(var(--timeline-accent-color-rgb), 0.15);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    overflow: visible;
-    display: flex;
-    flex-direction: column;
-    opacity: 1;
-    visibility: visible;
-}
-
-.milestone-item:hover::after {
-    left: 100%;
-}
-
-.milestone-item::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(135deg, 
-        var(--timeline-accent-color), 
-        var(--timeline-secondary-color));
-    border-radius: 16px;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    z-index: -1;
-}
-
-.milestone-item::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        transparent, 
-        rgba(255, 255, 255, 0.1), 
-        transparent);
-    transition: left 0.6s ease;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.milestone-item:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 12px 30px rgba(var(--timeline-accent-color-rgb), 0.2);
-    border-color: var(--timeline-accent-color);
-}
-
-.milestone-item:hover::before {
-    opacity: 0.1;
-}
-
-.milestone-item.active {
-    border-color: var(--timeline-accent-color);
-    box-shadow: 0 8px 25px rgba(var(--timeline-accent-color-rgb), 0.25);
-    transform: translateY(-5px);
-}
-
-.milestone-date {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--timeline-accent-color);
-    margin-bottom: 15px;
-    padding: 8px 16px;
-    background: rgba(var(--timeline-accent-color-rgb), 0.1);
-    border-radius: 20px;
-    display: inline-block;
-    position: relative;
-    padding-left: 28px;
-}
-
-.milestone-title {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 12px;
-    line-height: 1.4;
-    min-height: 2.8em;
-}
-
-.milestone-description {
-    font-size: 0.95rem;
-    color: var(--text-color);
-    opacity: 0.85;
-    line-height: 1.6;
-    margin-bottom: 15px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    position: relative;
-}
-
-.milestone-description::after {
-    content: '...';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(to right, transparent, var(--card-background));
-    padding-left: 20px;
-}
-
-.milestone-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-}
-
-.milestone-tag {
-    font-size: 0.75rem;
-    padding: 4px 12px;
-    background: rgba(var(--timeline-accent-color-rgb), 0.15);
-    color: var(--timeline-accent-color);
-    border-radius: 12px;
-    font-weight: 500;
-}
-
-.milestone-connector {
-    position: absolute;
-    top: 50%;
-    right: -20px;
-    width: 40px;
-    height: 2px;
-    background: linear-gradient(90deg, 
-        var(--timeline-accent-color), 
-        rgba(var(--timeline-accent-color-rgb), 0.3));
-    transform: translateY(-50%);
-    z-index: 1;
-}
-
-.milestone-connector::after {
-    content: '';
-    position: absolute;
-    right: -6px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 12px;
-    height: 12px;
-    background: var(--timeline-accent-color);
-    border-radius: 50%;
-    border: 3px solid var(--card-background);
-    box-shadow: 0 0 0 2px rgba(var(--timeline-accent-color-rgb), 0.2);
-}
-
-.milestone-navigation {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-    padding: 0 10px;
-}
-
-.milestone-nav-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--card-background);
-    border: 2px solid rgba(var(--timeline-accent-color-rgb), 0.3);
-    color: var(--timeline-accent-color);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    pointer-events: all;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    z-index: 10;
-}
-
-.milestone-nav-btn:hover {
-    background: var(--timeline-accent-color);
-    color: white;
-    border-color: var(--timeline-accent-color);
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(var(--timeline-accent-color-rgb), 0.3);
-}
-
-.milestone-nav-btn:active {
-    transform: scale(0.95);
-}
-
-.milestone-nav-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    pointer-events: none;
-}
-
-.milestone-scroll-indicator {
-    text-align: center;
-    margin-top: 20px;
-    color: var(--text-color);
-    opacity: 0.6;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.milestone-scroll-indicator i {
-    animation: slide-horizontal 2s ease-in-out infinite;
-}
-
-@keyframes slide-horizontal {
-    0%, 100% {
-        transform: translateX(0);
-    }
-    50% {
-        transform: translateX(10px);
-    }
-}
-
-/* 怀旧感增强效果 */
-.milestone-timeline-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 30%, rgba(var(--timeline-accent-color-rgb), 0.03), transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(var(--timeline-secondary-color-rgb), 0.03), transparent 50%);
-    pointer-events: none;
-    border-radius: 20px;
-}
-
-/* 时间节点装饰点 */
-.milestone-date::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -8px;
-    width: 6px;
-    height: 6px;
-    background: var(--timeline-accent-color);
-    border-radius: 50%;
-    transform: translateY(-50%);
-    opacity: 0.8;
-    animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-    0%, 100% {
-        opacity: 0.6;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.3);
-    }
-}
-
-/* 暗色模式适配 */
-.dark-mode .milestone-timeline-container {
-    background: var(--card-background);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-}
-
-.dark-mode .milestone-item {
-    background: linear-gradient(135deg, 
-        rgba(var(--timeline-accent-color-rgb), 0.1), 
-        rgba(var(--timeline-secondary-color-rgb), 0.1));
-    border-color: rgba(var(--timeline-accent-color-rgb), 0.2);
-}
-
-.dark-mode .milestone-nav-btn {
-    background: var(--card-background);
-    border-color: rgba(var(--timeline-accent-color-rgb), 0.4);
-}
-
-/* 响应式设计 */
-@media (max-width: 768px) {
-    .milestone-timeline-section {
-        margin: 60px auto 40px;
-        padding: 0 15px;
-    }
-
-    .milestone-header h2 {
-        font-size: 2rem;
-    }
-
-    .milestone-header p {
-        font-size: 1rem;
-    }
-
-    .milestone-timeline-container {
-        padding: 30px 20px;
-    }
-
-    .milestone-timeline {
-        gap: 25px;
-        padding: 15px 20px;
-    }
-
-    .milestone-item {
-        flex: 0 0 280px;
-        min-width: 280px;
-        padding: 25px 20px;
-    }
-
-    .milestone-title {
-        font-size: 1.2rem;
-    }
-
-    .milestone-navigation {
-        display: none;
-    }
-
-    .milestone-scroll-indicator {
-        display: none;
-    }
-}
-
-@media (max-width: 480px) {
-    .milestone-item {
-        flex: 0 0 260px;
-        min-width: 260px;
-    }
-}
-
+@media(max-width:430px){#journey-range {white-space:normal} #journey-intro svg {width:68%}}
 /* 搜索高亮 */
 .changelog-highlight {
     background: rgba(var(--timeline-accent-color-rgb), 0.2);
@@ -747,3 +373,6 @@ body {padding-top:0}
   .release-nav {gap:8px;padding-inline:12px}
   .release-nav .nav-links {gap:12px}
 }
+
+/* Switch contrast immediately, including when the saved theme is restored. */
+.release-nav, .release-nav *, #releases .changelog-view-tab, #releases .changelog-view-tab span {transition:none}

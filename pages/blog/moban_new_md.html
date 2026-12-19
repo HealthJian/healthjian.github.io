@@ -20,6 +20,8 @@
     <script src="blogjs_markdown/article-assets.js?v=2.2.0"></script>
     <style>
         /* 加载动画 */
+        #markdown-content:has(> .loading-container) {min-height:70vh}
+        .md-article-layout .post-header:has(#article-title-text) {min-height:8rem}
         .loading-container {
             display: flex;
             justify-content: center;
@@ -1300,7 +1302,7 @@
     
     <!-- Markdown渲染器 -->
     <script src="../../js/vendor/purify.min.js"></script>
-    <script src="blogjs_markdown/markdown-renderer.js?v=2.2.0"></script>
+    <script src="blogjs_markdown/markdown-renderer.js?v=2.3.0"></script>
     <script src="../../js/leisure-markdown.js"></script>
     
     <!-- 页面主脚本 -->
@@ -1600,16 +1602,18 @@
 
                 const result = await markdownRenderer.renderMarkdown(
                     markdownText,
-                    document.getElementById('markdown-content')
+                    content,
+                    () => {
+                        removeDuplicateRenderedTitle(markdownText);
+                        updatePageMetadata(markdownText);
+                    }
                 );
 
                 if (typeof window.setupLeisureMarkdownEnhancements === 'function') {
                     window.setupLeisureMarkdownEnhancements(document.getElementById('markdown-content'));
                 }
 
-                removeDuplicateRenderedTitle(markdownText);
                 updateTableOfContents(result.toc);
-                updatePageMetadata(markdownText);
                 hideLoadingState();
                 syncMdChromeI18n();
 

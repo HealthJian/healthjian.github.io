@@ -63,6 +63,7 @@ function initChangelogViewSwitch() {
 
   const opened = new Set();
   function switchView(view) {
+    document.querySelector('.changelog-header').hidden = view === 'journey';
     tabs.forEach(tab => {
       const isActive = tab.getAttribute('data-changelog-view') === view;
       tab.classList.toggle('active', isActive);
@@ -106,7 +107,7 @@ function initChangelogViewSwitch() {
     target.focus();
     target.click();
   }));
-  switchView('logs');
+  switchView(location.hash === '#journey' ? 'journey' : 'logs');
 }
 
 function getCurrentLangForTimeline() {
@@ -220,298 +221,85 @@ window.addEventListener('scroll', function() {
   });
 });
 
-// 时间大事轴功能
-(function() {
-  // 确保在DOM加载完成后执行
-  function initMilestoneTimeline() {
-    const timelineContainer = document.getElementById('milestoneTimeline');
-    if (!timelineContainer) {
-      console.warn('Milestone timeline container not found');
-      return;
-    }
-
-    // 从现有时间线提取数据
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    console.log('Found timeline items:', timelineItems.length);
-    
-    if (timelineItems.length === 0) {
-      console.warn('No timeline items found');
-      timelineContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-color); opacity: 0.6;" data-en="No data available" data-zh="暂无数据">暂无数据</div>';
-      return;
-    }
-    
-    const milestones = [];
-
-  timelineItems.forEach((item, index) => {
-    const date = item.querySelector('.timeline-date')?.textContent.trim() || '';
-    const titleEl = item.querySelector('.timeline-content h2');
-    const titleZh = titleEl?.getAttribute('data-zh') || titleEl?.textContent.trim() || '';
-    const titleEn = titleEl?.getAttribute('data-en') || titleZh;
-    
-    const listItems = item.querySelectorAll('.timeline-content li');
-    const descriptions = [];
-    // 只取前3条作为描述，避免内容过长
-    const maxDesc = 3;
-    listItems.forEach((li, idx) => {
-      if (idx < maxDesc) {
-        const descZh = li.querySelector('span[data-zh]')?.dataset.zh || li.getAttribute('data-zh') || li.textContent.trim();
-        const descEn = li.querySelector('span[data-en]')?.dataset.en || li.getAttribute('data-en') || descZh;
-        // 清理描述文本，移除开头的空格和特殊字符
-        const cleanDescZh = descZh.replace(/^[\s•\-\*]+/, '').trim();
-        const cleanDescEn = descEn.replace(/^[\s•\-\*]+/, '').trim();
-        descriptions.push({ zh: cleanDescZh, en: cleanDescEn });
-      }
-    });
-
-    // 提取关键标签（从标题中提取版本号等）
-    const tags = [];
-    const titleText = titleZh + ' ' + titleEn;
-    
-    // 版本号
-    const versionMatch = titleZh.match(/版本\s*([\d.]+)/) || titleEn.match(/Version\s*([\d.]+)/i);
-    if (versionMatch) {
-      tags.push({ zh: `v${versionMatch[1]}`, en: `v${versionMatch[1]}` });
-    }
-    
-    // 功能标签
-    if (titleText.includes('LaTeX') || titleText.includes('数学')) {
-      tags.push({ zh: 'LaTeX', en: 'LaTeX' });
-    }
-    if (titleText.includes('Markdown') || titleText.includes('博客系统')) {
-      tags.push({ zh: 'Markdown', en: 'Markdown' });
-    }
-    if (titleText.includes('Gallery') || titleText.includes('画廊') || titleText.includes('图集')) {
-      tags.push({ zh: '图集', en: 'Gallery' });
-    }
-    if (titleText.includes('Data') || titleText.includes('数据')) {
-      tags.push({ zh: '数据', en: 'Data' });
-    }
-    if (titleText.includes('Demo') || titleText.includes('演示')) {
-      tags.push({ zh: 'Demo', en: 'Demo' });
-    }
-    if (titleText.includes('UI') || titleText.includes('界面')) {
-      tags.push({ zh: 'UI', en: 'UI' });
-    }
-    if (titleText.includes('Bug') || titleText.includes('错误') || titleText.includes('修复')) {
-      tags.push({ zh: '修复', en: 'Fix' });
-    }
-    if (titleText.includes('Beta') || titleText.includes('测试')) {
-      tags.push({ zh: '测试', en: 'Beta' });
-    }
-
-    // 合并描述文本（最多3条，用分隔符连接）
-    let combinedDesc = { zh: '', en: '' };
-    if (descriptions.length > 0) {
-      combinedDesc.zh = descriptions.map(d => d.zh).filter(d => d).join(' · ');
-      combinedDesc.en = descriptions.map(d => d.en).filter(d => d).join(' · ');
-      // 如果合并后太长，只取第一条
-      if (combinedDesc.zh.length > 150) {
-        combinedDesc.zh = descriptions[0].zh || '';
-        combinedDesc.en = descriptions[0].en || '';
-      }
-    }
-
-    milestones.push({
-      date,
-      title: { zh: titleZh, en: titleEn },
-      description: combinedDesc,
-      tags,
-      index
-    });
-  });
-
-  // 生成时间轴节点
-  function renderMilestones() {
-    const currentLang = document.body.classList.contains('en') ? 'en' : 'zh';
-    timelineContainer.innerHTML = '';
-
-    milestones.forEach((milestone, index) => {
-      const milestoneEl = document.createElement('div');
-      milestoneEl.className = 'milestone-item';
-      milestoneEl.setAttribute('data-index', index);
-
-      const dateEl = document.createElement('div');
-      dateEl.className = 'milestone-date';
-      dateEl.textContent = milestone.date;
-
-      const titleEl = document.createElement('div');
-      titleEl.className = 'milestone-title';
-      titleEl.setAttribute('data-zh', milestone.title.zh);
-      titleEl.setAttribute('data-en', milestone.title.en);
-      titleEl.textContent = milestone.title[currentLang];
-
-      const descEl = document.createElement('div');
-      descEl.className = 'milestone-description';
-      const descText = milestone.description[currentLang] || milestone.description.zh || milestone.description.en || '';
-      descEl.setAttribute('data-zh', milestone.description.zh || '');
-      descEl.setAttribute('data-en', milestone.description.en || '');
-      descEl.textContent = descText;
-
-      const tagsEl = document.createElement('div');
-      tagsEl.className = 'milestone-tags';
-      milestone.tags.forEach(tag => {
-        const tagEl = document.createElement('span');
-        tagEl.className = 'milestone-tag';
-        tagEl.setAttribute('data-zh', tag.zh);
-        tagEl.setAttribute('data-en', tag.en);
-        tagEl.textContent = tag[currentLang];
-        tagsEl.appendChild(tagEl);
-      });
-
-      milestoneEl.appendChild(dateEl);
-      milestoneEl.appendChild(titleEl);
-      milestoneEl.appendChild(descEl);
-      if (milestone.tags.length > 0) {
-        milestoneEl.appendChild(tagsEl);
-      }
-
-      // 添加连接线（除了最后一个）
-      if (index < milestones.length - 1) {
-        const connector = document.createElement('div');
-        connector.className = 'milestone-connector';
-        milestoneEl.appendChild(connector);
-      }
-
-      timelineContainer.appendChild(milestoneEl);
-    });
-
-    // 添加淡入动画
-    const items = timelineContainer.querySelectorAll('.milestone-item');
-    items.forEach((item, idx) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(20px)';
-      setTimeout(() => {
-        item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        item.style.opacity = '1';
-        item.style.transform = 'translateY(0)';
-      }, idx * 100);
-    });
+// Read directly from the bilingual release archive. Keep same-day entries distinct.
+document.addEventListener('open-journey', () => {
+  const panel = document.querySelector('#journey');
+  const years = panel.querySelector('.journey-years');
+  const order = panel.querySelector('.journey-order');
+  const list = panel.querySelector('ol');
+  const more = panel.querySelector('.journey-more');
+  const range = document.querySelector('#journey-range');
+  const rows = [...document.querySelectorAll('.changelog-timeline .timeline-item')].map(item => ({
+    item, date:item.querySelector('.timeline-date').textContent.trim(),
+    version:item.querySelector('.release-version')?.textContent || ''
+  })).sort((a,b) => b.date.localeCompare(a.date));
+  let year = '', oldest = false, limit = 6;
+  const expanded = new Set();
+  const create = (tag,text) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    return el;
+  };
+  for (const key of ['', ...new Set(rows.map(r => r.date.slice(0,4)))]) {
+    const button = create('button',key);
+    button.type = 'button';
+    button.dataset.year = key;
+    button.onclick = () => { year = key; limit = 6; draw(); };
+    years.append(button);
   }
 
-  // 初始化渲染
-  console.log('Rendering milestones:', milestones.length);
-  if (milestones.length > 0) {
-    renderMilestones();
-  } else {
-    console.warn('No milestones to render');
-    timelineContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-color); opacity: 0.6;" data-en="No milestones available" data-zh="暂无里程碑数据">暂无里程碑数据</div>';
-  }
-
-  // 监听语言切换 - 使用MutationObserver监听body类变化
-  const observer = new MutationObserver(() => {
-    const currentLang = document.body.classList.contains('en') ? 'en' : 'zh';
-    const items = timelineContainer.querySelectorAll('.milestone-item');
-    items.forEach(item => {
-      const titleEl = item.querySelector('.milestone-title');
-      const descEl = item.querySelector('.milestone-description');
-      const tagEls = item.querySelectorAll('.milestone-tag');
-      
-      if (titleEl) {
-        titleEl.textContent = titleEl.getAttribute(`data-${currentLang}`) || titleEl.getAttribute('data-zh');
+  function draw() {
+    const en = getCurrentLangForTimeline() === 'en';
+    const translate = el => el?.getAttribute(en ? 'data-en' : 'data-zh') || el?.textContent.trim() || '';
+    const selected = rows.filter(row => row.date.startsWith(year));
+    if (oldest) selected.reverse();
+    range.textContent = rows.at(-1).date.slice(0,4) + ' — ' + rows[0].date.slice(0,4) +
+      '   /   ' + (en ? rows.length + ' updates' : rows.length + ' 次更新');
+    years.firstChild.textContent = en ? 'All' : '全部';
+    for(const btn of years.children) btn.setAttribute('aria-pressed',String(btn.dataset.year === year));
+    order.textContent = oldest ? (en ? '↑ Oldest first' : '↑ 从最早开始') : (en ? '↓ Newest first' : '↓ 从最新开始');
+    list.replaceChildren();
+    for(const row of selected.slice(0,limit)) {
+      const {item,date,version} = row;
+      const entry = create('li');
+      const time = create('time',date);
+      time.dateTime = date;
+      const details = create('details');
+      const summary = create('summary');
+      const title = create('h2',translate(item.querySelector('h2')));
+      if(version) title.prepend(create('small',version));
+      summary.append(title);
+      const lead = translate(item.querySelector('.timeline-content > p'));
+      if (lead) summary.append(create('p',lead));
+      const changes = create('ul');
+      for (const line of item.querySelectorAll('.timeline-content li')) {
+        const label = line.querySelector('strong[data-zh]');
+        const change = create('li');
+        if (label) change.append(create('strong',translate(label)), ' ',translate(line.querySelector('span')));
+        else change.textContent = translate(line);
+        changes.append(change);
       }
-      if (descEl) {
-        descEl.textContent = descEl.getAttribute(`data-${currentLang}`) || descEl.getAttribute('data-zh');
-      }
-      tagEls.forEach(tagEl => {
-        tagEl.textContent = tagEl.getAttribute(`data-${currentLang}`) || tagEl.getAttribute('data-zh');
-      });
-    });
-  });
-
-  observer.observe(document.body, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
-
-  // 滑动功能
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  timelineContainer.addEventListener('mousedown', (e) => {
-    isDown = true;
-    timelineContainer.style.cursor = 'grabbing';
-    startX = e.pageX - timelineContainer.offsetLeft;
-    scrollLeft = timelineContainer.scrollLeft;
-  });
-
-  timelineContainer.addEventListener('mouseleave', () => {
-    isDown = false;
-    timelineContainer.style.cursor = 'grab';
-  });
-
-  timelineContainer.addEventListener('mouseup', () => {
-    isDown = false;
-    timelineContainer.style.cursor = 'grab';
-  });
-
-  timelineContainer.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - timelineContainer.offsetLeft;
-    const walk = (x - startX) * 2;
-    timelineContainer.scrollLeft = scrollLeft - walk;
-  });
-
-  // 触摸滑动支持
-  let touchStartX = 0;
-  let touchScrollLeft = 0;
-
-  timelineContainer.addEventListener('touchstart', (e) => {
-    touchStartX = e.touches[0].pageX - timelineContainer.offsetLeft;
-    touchScrollLeft = timelineContainer.scrollLeft;
-  });
-
-  timelineContainer.addEventListener('touchmove', (e) => {
-    if (!touchStartX) return;
-    const x = e.touches[0].pageX - timelineContainer.offsetLeft;
-    const walk = (x - touchStartX) * 2;
-    timelineContainer.scrollLeft = touchScrollLeft - walk;
-  });
-
-  // 导航按钮
-  const prevBtn = document.getElementById('milestonePrev');
-  const nextBtn = document.getElementById('milestoneNext');
-
-  function updateNavButtons() {
-    const container = timelineContainer;
-    const maxScroll = container.scrollWidth - container.clientWidth;
-    
-    if (prevBtn) {
-      prevBtn.disabled = container.scrollLeft <= 0;
+      details.append(summary,changes);
+      details.open = expanded.has(item);
+      details.ontoggle = () => {
+        if(details.isConnected) details.open ? expanded.add(item) : expanded.delete(item);
+      };
+      entry.append(time,details);
+      list.append(entry);
     }
-    if (nextBtn) {
-      nextBtn.disabled = container.scrollLeft >= maxScroll - 10;
-    }
+    more.hidden = limit >= selected.length;
+    more.textContent = (en ? 'Show more' : '继续浏览') + ' · ' + list.children.length + ' / ' + selected.length;
   }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      timelineContainer.scrollBy({
-        left: -350,
-        behavior: 'smooth'
-      });
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      timelineContainer.scrollBy({
-        left: 350,
-        behavior: 'smooth'
-      });
-    });
-  }
-
-  timelineContainer.addEventListener('scroll', updateNavButtons);
-  updateNavButtons();
-
-  // 监听窗口大小变化
-  window.addEventListener('resize', updateNavButtons);
-  }
-
-  document.addEventListener('open-journey', initMilestoneTimeline, {once:true});
-})();
+  order.onclick = () => { oldest = !oldest; limit = 6; draw(); };
+  more.onclick = () => {
+    const next = limit;
+    limit += 6;
+    draw();
+    list.children[next]?.querySelector('summary').focus({preventScroll:true});
+  };
+  window.addEventListener('sitewide-language-change',draw);
+  draw();
+}, {once:true});
 
 // ========== 月度归档分组 ==========
 (function() {

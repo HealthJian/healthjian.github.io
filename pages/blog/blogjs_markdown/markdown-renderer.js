@@ -564,7 +564,7 @@ class MarkdownRenderer {
     }
 
     // 渲染Markdown内容
-    async renderMarkdown(markdownText, targetElement) {
+    async renderMarkdown(markdownText, targetElement, onContentReady) {
         try {
             // 重置目录项和 Mermaid 计数器
             this.tocItems = [];
@@ -596,6 +596,7 @@ class MarkdownRenderer {
             // 将渲染后的HTML插入到目标元素
             if (targetElement) {
                 targetElement.replaceChildren(this.cleanArticle(htmlContent, true));
+                onContentReady?.();
                 targetElement.querySelectorAll('button.copy-code-btn').forEach(button => {
                     button.addEventListener('click', () => window.copyToClipboard(button));
                 });
