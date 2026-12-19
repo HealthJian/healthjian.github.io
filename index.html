@@ -10,7 +10,7 @@
 		<link rel="preload" href="css/style.css" as="style">
 		<link rel="preload" href="css/dark-mode.css" as="style">
 
-		<link rel="preload" href="images/crycat_night.avif" as="image" type="image/avif">
+
 
 		<!-- 样式表（旧文件保持不变，继续沿用） -->
 		<link rel="stylesheet" href="css/style.css">
@@ -24,10 +24,10 @@
 
 
 		<!-- 添加Chewy字体用于问候语 -->
-		<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 		<!-- 添加ZCOOL KuaiLe中文字体 -->
-		<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 		<!-- 字体加载失败时的后备方案 + 头像昼夜切换 + LOTTIE 样式（沿用旧 index） -->
 		<style>
@@ -680,9 +680,9 @@
 				<a href="index.html" class="brand">
 					<div class="brand-logo">
 						<img class="nav-logo-day"
-							src="https://gcore.jsdelivr.net/gh/healthjian/healthjian.github.io@main/images/githubherofigureimage.png"
+							src="images/githubherofigureimage.png"
 							alt="Logo">
-						<img class="nav-logo-night" src="images/crycat_night.avif" alt="Logo">
+						<img class="nav-logo-night" loading="lazy" src="images/crycat_night.avif" alt="Logo">
 					</div>
 					<span class="brand-name" data-en="HealthJian Blog" data-zh="HealthJian Blog">HealthJian</span>
 				</a>
@@ -777,9 +777,9 @@
 		<main>
 			<section class="hero">
 				<div class="avatar-container">
-					<img src="https://gcore.jsdelivr.net/gh/healthjian/healthjian.github.io@main/images/catcat.avif"
-						alt="头像" class="avatar avatar-day" style="width: 243.75px; height: 243.75px;">
-					<img src="images/night_catcat.avif" alt="头像" class="avatar avatar-night"
+					<img src="images/catcat.avif"
+						alt="头像" fetchpriority="high" class="avatar avatar-day" style="width: 243.75px; height: 243.75px;">
+					<img loading="lazy" decoding="async" src="images/night_catcat-256.webp" srcset="images/night_catcat-512.webp 2x" alt="头像" class="avatar avatar-night"
 						style="width: 243.75px; height: 243.75px;">
 				</div>
 				<div class="hero-greeting" style="margin-top: 16px; text-align: center;">
@@ -1965,7 +1965,7 @@
 	</div>
 
 		<!-- ========== LOTTIE Cool_emoji 脚本 START（删除至 END 可回档）========== -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous">
+		<script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous">
 		</script>
 		<script>
 			(function() {
@@ -2041,7 +2041,8 @@
 		<script src="js/blog-category-meta.js"></script>
 		<script src="js/blog.js"></script>
 		<script src="js/latest-articles.js"></script>
-		<script src="js/home.js"></script>
+		<script defer src="js/recent-questions.js?v=2.2.0"></script>
+<script src="js/home.js?v=2.2.0"></script>
 		<script src="js/greeting.js"></script>
 		<script src="js/celebration-banner.js"></script>
 		<script src="js/footer.js"></script>
@@ -2053,7 +2054,15 @@
 				if (!container) return;
 
 				const currentLang = document.body.classList.contains('en') ? 'en' : 'zh';
-				const sourceUrl = 'pages/changelog.html';
+				if ('IntersectionObserver' in window) {
+                    await new Promise(resolve => {
+                        const observer = new IntersectionObserver(entries => {
+                            if (entries.some(e => e.isIntersecting)) { observer.disconnect(); resolve(); }
+                        }, {rootMargin:'600px'});
+                        observer.observe(container);
+                    });
+                }
+                const sourceUrl = 'pages/changelog.html';
 
 				try {
 					const res = await fetch(sourceUrl, {
@@ -2061,7 +2070,7 @@
 					});
 					if (!res.ok) throw new Error('fetch failed: ' + res.status);
 
-					const html = await res.text();
+					const html = (await res.text()).split('<div class="timeline-item"',6).join('<div class="timeline-item"');
 					const doc = new DOMParser().parseFromString(html, 'text/html');
 
 					const timelineItems = Array.from(
@@ -2080,12 +2089,12 @@
 						// 取前 2 条作为“动态摘要”，避免过长
 						const liNodesShort = liNodes.slice(0, 2);
 
-						const excerptZh = liNodesShort
+						const excerptZh = item.querySelector('.timeline-content > p')?.dataset.zh || liNodesShort
 							.map(li => li.getAttribute('data-zh') || li.textContent || '')
 							.map(s => String(s).trim())
 							.filter(Boolean)
 							.join('；');
-						const excerptEn = liNodesShort
+						const excerptEn = item.querySelector('.timeline-content > p')?.dataset.en || liNodesShort
 							.map(li => li.getAttribute('data-en') || li.textContent || '')
 							.map(s => String(s).trim())
 							.filter(Boolean)

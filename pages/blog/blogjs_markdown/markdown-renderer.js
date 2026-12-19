@@ -118,7 +118,7 @@ class MarkdownRenderer {
                 return `<div class="mermaid-container"><pre class="mermaid" id="${id}">${this.escapeHtml(code)}</pre></div>`;
             }
 
-            const validLang = language && window.hljs?.getLanguage(language) ? language : 'plaintext';
+            const validLang = language && /^[\w+-]+$/.test(language) && (!window.hljs || hljs.getLanguage(language)) ? language : 'plaintext';
             const highlightedCode = window.hljs ? hljs.highlight(code, { language: validLang }).value : this.escapeHtml(code);
             
             return `<div class="code-block">
@@ -128,7 +128,7 @@ class MarkdownRenderer {
                         <i class="fas fa-copy"></i>
                     </button>
                 </div>
-                <pre><code class="hljs language-${validLang}">${highlightedCode}</code></pre>
+                <pre><code class="${window.hljs ? 'hljs ' : ''}language-${validLang}">${highlightedCode}</code></pre>
             </div>`;
         };
 
@@ -600,6 +600,7 @@ class MarkdownRenderer {
                     button.addEventListener('click', () => window.copyToClipboard(button));
                 });
                 
+                if (typeof articleAssets !== 'undefined') await articleAssets.enhance(targetElement);
                 // 重新初始化代码高亮
                 if (typeof hljs !== 'undefined') {
                     targetElement.querySelectorAll('pre code:not(.hljs)').forEach((block) => {
@@ -608,10 +609,10 @@ class MarkdownRenderer {
                 }
 
                 // 渲染数学公式
-                await this.renderMathFormulas(targetElement);
+                if (targetElement.querySelector('.math-block,.math-inline')) await this.renderMathFormulas(targetElement);
 
                 // 渲染 Mermaid 图表
-                await this.renderMermaidDiagrams(targetElement);
+                if (targetElement.querySelector('pre.mermaid')) await this.renderMermaidDiagrams(targetElement);
 
                 // 为 Mermaid 图表添加全屏放大按钮
                 this.setupMermaidFullscreen(targetElement);

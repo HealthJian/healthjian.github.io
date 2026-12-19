@@ -178,10 +178,8 @@
         if (!stack) return;
 
         try {
-            const response = await fetch('pages/about.html', { credentials: 'same-origin' });
-            if (!response.ok) throw new Error(`about fetch failed: ${response.status}`);
-
-            const html = await response.text();
+            if (!window.recentQuestions) return;
+            const html = '<div id="qia">' + window.recentQuestions + '</div>';
             const doc = new DOMParser().parseFromString(html, 'text/html');
             const items = extractQiaItems(doc);
             if (items.length) {

@@ -17,62 +17,7 @@
     
     <!-- 外部依赖 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css" id="hljs-light">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css" id="hljs-dark" disabled>
-
-    
-    <!-- Markdown解析库 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/2.1.3/marked.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-    
-    <!-- KaTeX数学公式渲染 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
-    
-    <!-- Mermaid 图表渲染 -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
-
-    <!-- 备用CDN -->
-    <script>
-        // 检查marked是否加载成功，如果失败则加载备用CDN
-        if (typeof marked === 'undefined') {
-            console.warn('主CDN加载失败，尝试备用CDN');
-            document.write('<script src="https://unpkg.com/marked@2.1.3/marked.min.js"><\/script>');
-        }
-        
-        // 检查hljs是否加载成功
-        if (typeof hljs === 'undefined') {
-            console.warn('highlight.js主CDN加载失败，尝试备用CDN');
-            document.write('<script src="https://unpkg.com/@highlightjs/cdn-assets@11.7.0/highlight.min.js"><\/script>');
-        }
-        
-        // 检查Mermaid是否加载成功
-        if (typeof mermaid === 'undefined') {
-            console.warn('Mermaid主CDN加载失败，尝试备用CDN');
-            document.write('<script src="https://unpkg.com/mermaid@10.9.0/dist/mermaid.min.js"><\/script>');
-        }
-
-        // 检查KaTeX是否加载成功
-        window.addEventListener('DOMContentLoaded', function() {
-            if (typeof katex === 'undefined') {
-                console.warn('KaTeX主CDN加载失败，尝试备用CDN');
-                const katexCSS = document.createElement('link');
-                katexCSS.rel = 'stylesheet';
-                katexCSS.href = 'https://unpkg.com/katex@0.16.9/dist/katex.min.css';
-                document.head.appendChild(katexCSS);
-                
-                const katexJS = document.createElement('script');
-                katexJS.src = 'https://unpkg.com/katex@0.16.9/dist/katex.min.js';
-                document.head.appendChild(katexJS);
-                
-                const autoRenderJS = document.createElement('script');
-                autoRenderJS.src = 'https://unpkg.com/katex@0.16.9/dist/contrib/auto-render.min.js';
-                document.head.appendChild(autoRenderJS);
-            }
-        });
-    </script>
-    
+    <script src="blogjs_markdown/article-assets.js?v=2.2.0"></script>
     <style>
         /* 加载动画 */
         .loading-container {
@@ -1355,7 +1300,7 @@
     
     <!-- Markdown渲染器 -->
     <script src="../../js/vendor/purify.min.js"></script>
-    <script src="blogjs_markdown/markdown-renderer.js"></script>
+    <script src="blogjs_markdown/markdown-renderer.js?v=2.2.0"></script>
     <script src="../../js/leisure-markdown.js"></script>
     
     <!-- 页面主脚本 -->
@@ -1618,6 +1563,7 @@
 
         // 页面初始化
         document.addEventListener('DOMContentLoaded', async function() {
+            await articleAssets.core;
             markdownRenderer = new MarkdownRenderer();
             mdBaseFromUrl = getMarkdownFileFromURL() || PAGE_CONFIG.defaultMarkdownFile;
 

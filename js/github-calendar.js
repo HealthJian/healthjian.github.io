@@ -5,7 +5,7 @@
  * 日期: 2025-03-26
  */
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('open-calendar', function() {
     // 初始化日历
     initGitHubCalendar();
     

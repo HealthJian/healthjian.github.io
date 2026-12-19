@@ -32,42 +32,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   
-  // 为时间线项添加鼠标悬停效果
-  const timelineItems = document.querySelectorAll('.timeline-item');
-  timelineItems.forEach(item => {
-    // 添加鼠标进入动画
-    item.addEventListener('mouseenter', function() {
-      this.style.transition = 'transform 0.3s ease';
-      this.style.transform = 'translateX(5px)';
-    });
-    
-    // 添加鼠标离开动画
-    item.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateX(0)';
-    });
-  });
-
-  // 为每条日志添加“阅览详情/收回内容”开关
   initTimelineDetailsToggle();
-  
-  // 为标题添加打字机效果
-  const title = document.querySelector('.changelog-header h1');
-  if (title) {
-    const text = title.textContent;
-    title.textContent = '';
-    let i = 0;
-    
-    function typeWriter() {
-      if (i < text.length) {
-        title.textContent += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 80);
-      }
-    }
-    
-    // 延迟启动打字效果
-    setTimeout(typeWriter, 500);
+  const nav = document.querySelector('.release-nav');
+  const menu = document.getElementById('release-menu');
+  function closeMenu() { menu.setAttribute('aria-expanded','false'); nav.classList.remove('open'); }
+  menu.onclick = () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+  const controls = nav.querySelectorAll('[data-theme],[data-lang]');
+  function sync() {
+    const theme = document.body.classList.contains('dark-mode') ? 'night' : 'day';
+    controls.forEach(b => {
+      const active = b.dataset.theme === theme || b.dataset.lang === getCurrentLangForTimeline();
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',String(active));
+    });
   }
+  controls.forEach(b => b.onclick = () => {
+    if (!b.classList.contains('active')) document.getElementById(b.dataset.theme ? 'theme-toggle' : 'lang-toggle').click();
+    sync();
+  });
+  sync();
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
 });
 
 function initChangelogViewSwitch() {
@@ -75,6 +61,7 @@ function initChangelogViewSwitch() {
   const panels = document.querySelectorAll('[data-changelog-view-panel]');
   if (!tabs.length || !panels.length) return;
 
+  const opened = new Set();
   function switchView(view) {
     tabs.forEach(tab => {
       const isActive = tab.getAttribute('data-changelog-view') === view;
@@ -86,6 +73,20 @@ function initChangelogViewSwitch() {
       panel.hidden = panel.getAttribute('data-changelog-view-panel') !== view;
     });
 
+    if (!opened.has(view)) {
+      opened.add(view);
+      document.dispatchEvent(new Event('open-' + view));
+      if(view === 'feedback') {
+        const placeholder = document.getElementById('lazy-feedback');
+        const embed = document.createElement('script');
+        for(const a of placeholder.attributes) if(a.name.startsWith('data-')) embed.setAttribute(a.name,a.value);
+        embed.dataset.theme = document.body.classList.contains('dark-mode') ? 'dark_dimmed' : 'light';
+        embed.dataset.lang = getCurrentLangForTimeline() === 'zh' ? 'zh-CN' : 'en';
+        embed.crossOrigin = 'anonymous';
+        embed.src = placeholder.dataset.src;
+        placeholder.replaceWith(embed);
+      }
+    }
     if (view === 'journey') {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
@@ -97,6 +98,14 @@ function initChangelogViewSwitch() {
     });
   });
 
+  tabs.forEach((tab,i) => tab.addEventListener('keydown', e => {
+    const step = {ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(!step) return;
+    e.preventDefault();
+    const target = tabs[(i+step+tabs.length)%tabs.length];
+    target.focus();
+    target.click();
+  }));
   switchView('logs');
 }
 
@@ -108,7 +117,7 @@ function getTimelineToggleLabel(isExpanded, lang) {
   if (lang === 'en') {
     return isExpanded ? 'Collapse' : 'View Details';
   }
-  return isExpanded ? '收回内容' : '阅览详情';
+  return isExpanded ? '收起详情' : '展开详情';
 }
 
 function refreshArchiveGroupHeightFromChild(child) {
@@ -176,7 +185,7 @@ function initTimelineDetailsToggle() {
     });
 
     // 默认收起（显示摘要）
-    details.classList.add('is-collapsed');
+    if(index === 0) details.className = 'timeline-details is-expanded';
     syncToggleLabel();
     item._syncTimelineToggleLabel = syncToggleLabel;
   });
@@ -245,8 +254,8 @@ window.addEventListener('scroll', function() {
     const maxDesc = 3;
     listItems.forEach((li, idx) => {
       if (idx < maxDesc) {
-        const descZh = li.getAttribute('data-zh') || li.textContent.trim();
-        const descEn = li.getAttribute('data-en') || descZh;
+        const descZh = li.querySelector('span[data-zh]')?.dataset.zh || li.getAttribute('data-zh') || li.textContent.trim();
+        const descEn = li.querySelector('span[data-en]')?.dataset.en || li.getAttribute('data-en') || descZh;
         // 清理描述文本，移除开头的空格和特殊字符
         const cleanDescZh = descZh.replace(/^[\s•\-\*]+/, '').trim();
         const cleanDescEn = descEn.replace(/^[\s•\-\*]+/, '').trim();
@@ -501,13 +510,7 @@ window.addEventListener('scroll', function() {
   window.addEventListener('resize', updateNavButtons);
   }
 
-  // 如果DOM已加载，立即执行；否则等待DOMContentLoaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMilestoneTimeline);
-  } else {
-    // DOM已加载，立即执行
-    initMilestoneTimeline();
-  }
+  document.addEventListener('open-journey', initMilestoneTimeline, {once:true});
 })();
 
 // ========== 月度归档分组 ==========
@@ -530,15 +533,13 @@ window.addEventListener('scroll', function() {
       groups.get(key).push(item);
     });
 
-    const now = new Date();
-    const currentYM = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 
     groups.forEach((groupItems, key) => {
       const wrapper = document.createElement('div');
       wrapper.className = 'archive-group';
       wrapper.setAttribute('data-ym', key);
 
-      const header = document.createElement('div');
+      const header = document.createElement('button');
       header.className = 'archive-group-header';
 
       const toggle = document.createElement('span');
@@ -557,7 +558,7 @@ window.addEventListener('scroll', function() {
       const count = document.createElement('span');
       count.className = 'archive-group-count';
       const countZh = `${groupItems.length} 条`;
-      const countEn = `${groupItems.length} entries`;
+      const countEn = groupItems.length === 1 ? '1 entry' : `${groupItems.length} entries`;
       count.setAttribute('data-zh', countZh);
       count.setAttribute('data-en', countEn);
       count.textContent = lang === 'en' ? countEn : countZh;
@@ -575,7 +576,8 @@ window.addEventListener('scroll', function() {
       wrapper.appendChild(body);
       groupItems.forEach(it => body.appendChild(it));
 
-      const shouldCollapse = key < currentYM;
+      const shouldCollapse = key !== groups.keys().next().value;
+      header.setAttribute('aria-expanded', String(!shouldCollapse));
       if (shouldCollapse) {
         header.classList.add('collapsed');
         body.classList.add('collapsed');
@@ -586,7 +588,9 @@ window.addEventListener('scroll', function() {
 
       header.addEventListener('click', () => {
         const isCollapsed = header.classList.contains('collapsed');
+        header.setAttribute('aria-expanded',String(isCollapsed));
         if (isCollapsed) {
+          header.setAttribute('aria-expanded','true');
           header.classList.remove('collapsed');
           body.classList.remove('collapsed');
           body.style.maxHeight = body.scrollHeight + 'px';
@@ -632,16 +636,8 @@ window.addEventListener('scroll', function() {
     let debounceTimer = null;
 
     function getSearchableText(item) {
-      const lang = getCurrentLangForTimeline();
-      const dateText = item.querySelector('.timeline-date')?.textContent || '';
-      const h2 = item.querySelector('.timeline-content h2');
-      const title = (h2?.getAttribute(`data-${lang}`) || h2?.textContent || '').toLowerCase();
-      const lis = item.querySelectorAll('.timeline-content li');
-      let liText = '';
-      lis.forEach(li => {
-        liText += ' ' + (li.getAttribute(`data-${lang}`) || li.textContent || '').toLowerCase();
-      });
-      return (dateText + ' ' + title + liText).toLowerCase();
+      return [item.querySelector('.timeline-date'), item.querySelector('.timeline-content')]
+        .map(node => node?.textContent || '').join(' ').toLowerCase();
     }
 
     function escapeRegExp(str) {
@@ -651,6 +647,7 @@ window.addEventListener('scroll', function() {
     function highlightText(node, regex) {
       if (node.nodeType === 3) {
         const text = node.textContent;
+        regex.lastIndex = 0;
         if (!regex.test(text)) return;
         const frag = document.createDocumentFragment();
         let lastIdx = 0;
@@ -698,7 +695,9 @@ window.addEventListener('scroll', function() {
 
       allItems.forEach(item => {
         const text = getSearchableText(item);
-        if (text.includes(lowerKw)) {
+        const exactVersion = /^v?\d+\.\d+\.\d+$/.test(lowerKw) &&
+          document.getElementById('v' + lowerKw.replace(/^v/,'').replaceAll('.','-'));
+        if (exactVersion ? item === exactVersion : text.includes(lowerKw)) {
           item.classList.remove('search-hidden');
           matchCount++;
           const content = item.querySelector('.timeline-content');
@@ -725,7 +724,8 @@ window.addEventListener('scroll', function() {
           const header = group.querySelector('.archive-group-header');
           const body = group.querySelector('.archive-group-items');
           if (header && header.classList.contains('collapsed')) {
-            header.classList.remove('collapsed');
+            header.setAttribute('aria-expanded','true');
+          header.classList.remove('collapsed');
             body.classList.remove('collapsed');
             body.style.maxHeight = body.scrollHeight + 'px';
           }
@@ -752,13 +752,15 @@ window.addEventListener('scroll', function() {
       input.focus();
     });
 
-    const langObs = new MutationObserver(() => {
+    function syncSearchLanguage() {
       const lang = getCurrentLangForTimeline();
       input.placeholder = lang === 'en'
         ? input.getAttribute('data-placeholder-en')
         : input.getAttribute('data-placeholder-zh');
       if (input.value.trim()) doSearch();
-    });
+    }
+    syncSearchLanguage();
+    const langObs = new MutationObserver(syncSearchLanguage);
     langObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
