@@ -7,7 +7,7 @@
     <title>更新日志 - HealthJian的博客</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dark-mode.css">
-    <link rel="stylesheet" href="../css/changelog.css">
+    <link rel="stylesheet" href="../css/changelog.css?v=2.2.0">
     <link rel="stylesheet" href="../css/github-calendar.css">
     <link rel="stylesheet" href="../css/footer-enhanced.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -15,27 +15,100 @@
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-left">
-            <a href="../index.html" class="logo">
-                <img src="../images/githubherofigureimage.png" alt="Logo">
-                <span class="site-name" data-en="HealthJian Blog" data-zh="HealthJian">HealthJian</span>
-            </a>
-        </div>
-        <div class="nav-right">
-            <ul class="menu">
-                <li><a href="../index.html" data-en="Home" data-zh="首页">首页</a></li>
-                <li><a href="blog.html" data-en="Blog" data-zh="博客">博客</a></li>
-                <li><a href="project/project.html" data-en="Projects" data-zh="项目">项目</a></li>
-                <li><a href="https://github.com/CaiNiaojian" target="_blank" data-en="GitHub" data-zh="GitHub">GitHub</a></li>
-                <li><a href="links.html" data-en="Links" data-zh="链接">链接</a></li>
-                <li><a href="about.html" data-en="About" data-zh="关于">关于</a></li>
-            </ul>
-            <div class="social-icons">
-                <a href="https://steamcommunity.com/id/yoursteamid" target="_blank" title="Steam"><i class="fab fa-steam"></i></a>
-                <a href="mailto:gaojian1573@foxmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-            <button id="theme-toggle" class="theme-toggle" title="切换主题">
+    <nav class="release-nav" aria-label="Main Navigation">
+				<!-- Brand -->
+				<a href="../index.html" class="brand">
+					<div class="brand-logo">
+						<img class="nav-logo-day"
+							src="../images/githubherofigureimage.png"
+							alt="Logo">
+						<img class="nav-logo-night" src="../images/crycat_night.avif" alt="Logo">
+					</div>
+					<span class="brand-name" data-en="HealthJian Blog" data-zh="HealthJian Blog">HealthJian</span>
+				</a>
+
+				<!-- Flexible Space -->
+				<div class="nav-spacer"></div>
+
+				<!-- Main Navigation（沿用旧站真实链接） -->
+				<div class="nav-links" id="release-links">
+					<a href="../index.html" class="nav-link" data-en="Home" data-zh="首页">首页</a>
+					<a href="blog.html" class="nav-link" data-en="Blog" data-zh="博客">博客</a>
+					<a href="links.html" class="nav-link" data-en="Links" data-zh="链接">链接</a>
+					<a href="about.html" class="nav-link" data-en="About" data-zh="关于">关于</a>
+					<a href="../resume/src/common.html" class="nav-link" data-en="Resume" data-zh="简历">简历</a>
+				</div>
+
+				<!-- Divider -->
+				<div class="nav-divider"></div>
+
+				<!-- Social（demo 的内联 SVG 图标 + 旧站真实链接） -->
+				<div class="social-links">
+					<!-- GitHub -->
+					<a href="https://github.com/CaiNiaojian" target="_blank" rel="noopener" class="icon-button github"
+						aria-label="GitHub" title="GitHub">
+						<svg viewBox="0 0 24 24">
+							<path d="M12 .7C5.75.7.7 5.75.7 12c0 4.98 3.23 9.2 7.7 10.69.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.44.11-3 0 0 .95-.3 3.08 1.15.9-.25 1.86-.38 2.82-.38.96 0 1.92.13 2.82.38 2.13-1.45 3.08-1.15 3.08-1.15.61 1.56.23 2.72.11 3 .72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.29-5.14 5.57.4.35.75 1.03.75 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54A11.3 11.3 0 0 0 23.3 12C23.3 5.75 18.25.7 12 .7Z" />
+						</svg>
+					</a>
+
+					<!-- Steam -->
+					<a href="https://steamcommunity.com/profiles/76561199031176587/" target="_blank" rel="noopener"
+						class="icon-button steam" aria-label="Steam" title="Steam">
+						<svg viewBox="0 0 24 24">
+							<path d="M8.5 17.5 3.8 15.6a3.1 3.1 0 1 0 2.5 5.7l5-2.2A5.7 5.7 0 0 0 18.4 14a5.7 5.7 0 0 0-11.3 0l1.4.6a4.1 4.1 0 1 1 1.4 4.9l-1.4-.6Zm9.9-8.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Z" />
+						</svg>
+					</a>
+
+					<!-- Email -->
+					<a href="mailto:gaojian1573@foxmail.com" class="icon-button" aria-label="Email" title="Email">
+						<svg viewBox="0 0 24 24">
+							<rect x="3" y="5" width="18" height="14" rx="2" />
+							<path d="M3 7l9 6 9-6" />
+						</svg>
+					</a>
+
+
+
+				</div>
+
+				<!-- Divider -->
+				<div class="nav-divider"></div>
+
+				<!-- Theme Switcher（日/夜分段开关，效果与 newbottombackground 一致） -->
+				<div class="theme-switcher" id="themeToggle">
+					<button class="theme-option active" data-theme="day" type="button" aria-label="Day Mode"
+						title="Day Mode">
+						<svg viewBox="0 0 24 24">
+							<circle cx="12" cy="12" r="4.5" />
+							<path d="M12 2v2" />
+							<path d="M12 20v2" />
+							<path d="M4.93 4.93l1.41 1.41" />
+							<path d="M17.66 17.66l1.41 1.41" />
+							<path d="M2 12h2" />
+							<path d="M20 12h2" />
+							<path d="M4.93 19.07l1.41-1.41" />
+							<path d="M17.66 6.34l1.41-1.41" />
+						</svg>
+					</button>
+					<button class="theme-option" data-theme="night" type="button" aria-label="Night Mode"
+						title="Night Mode">
+						<svg viewBox="0 0 24 24">
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+						</svg>
+					</button>
+				</div>
+
+				<!-- Divider -->
+				<div class="nav-divider"></div>
+
+				<!-- Language Switcher（中/EN 分段开关） -->
+				<div class="language-switcher" id="languageSwitcher">
+					<button class="language-option active" data-lang="zh" type="button">中</button>
+					<button class="language-option" data-lang="en" type="button">EN</button>
+				</div>
+			<button type="button" aria-expanded="false" aria-controls="release-links" aria-label="Menu" id="release-menu">☰</button></nav>
+<div hidden><button id="theme-toggle" class="theme-toggle" title="切换主题">
                 <i class="fas fa-moon"></i>
                 <i class="fas fa-sun"></i>
             </button>
@@ -43,22 +116,21 @@
                 <span data-en="EN" data-zh="中">中</span>
             </button>
         </div>
-    </nav>
-
-    <main>
+    <main id="releases">
         <section class="changelog-header">
-            <h1 data-en="ChangeLog" data-zh="更新日志">更新日志</h1>
-            <p data-en="Track the evolution of this website" data-zh="记录网站的演变历程">记录网站的演变历程</p>
+            <svg class="contours" viewBox="0 0 510 165" aria-hidden="true" fill="none" stroke="currentColor"><defs><linearGradient id="fade"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".48" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path stroke="url(#fade)" stroke-opacity=".44" d="M0 108 C110 112 144 200 246 87 S361 3 510 57"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 110 C110 104 144 195 246 89 S361 12 510 61"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 112 C110 96 144 190 246 91 S361 21 510 65"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 114 C110 88 144 185 246 93 S361 30 510 69"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 116 C110 80 144 180 246 95 S361 39 510 73"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 118 C110 72 144 175 246 97 S361 48 510 77"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 120 C110 64 144 170 246 99 S361 57 510 81"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 122 C110 56 144 165 246 101 S361 66 510 85"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 124 C110 48 144 160 246 103 S361 75 510 89"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 126 C110 40 144 155 246 105 S361 84 510 93"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 128 C110 32 144 150 246 107 S361 93 510 97"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 130 C110 24 144 145 246 109 S361 102 510 101"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 132 C110 16 144 140 246 111 S361 111 510 105"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 134 C110 8 144 135 246 113 S361 120 510 109"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 136 C110 0 144 130 246 115 S361 129 510 113"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 138 C110 -8 144 125 246 117 S361 138 510 117"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 140 C110 -16 144 120 246 119 S361 147 510 121"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 142 C110 -24 144 115 246 121 S361 156 510 125"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 144 C110 -32 144 110 246 123 S361 165 510 129"/><path stroke="url(#fade)" stroke-opacity=".44" d="M0 146 C110 -40 144 105 246 125 S361 174 510 133"/><g fill="currentColor"><circle cx="246" cy="87" r="4"/><circle cx="246" cy="87" r="10" fill="none"/><circle cx="246" cy="125" r="3"/></g></svg>
+<div class="kicker">HEALTHJIAN &nbsp; / &nbsp; RELEASE NOTES</div><h1 data-en="Changelog" data-zh="更新日志">更新日志</h1>
+            <p data-en="A history of changes to this site." data-zh="每一次更新，都记录在这里。">每一次更新，都记录在这里。</p>
         </section>
 
         <nav class="changelog-view-switch" role="tablist" aria-label="更新日志页面视图">
             <button type="button" class="changelog-view-tab active" data-changelog-view="logs" role="tab" aria-selected="true">
                 <i class="fas fa-list-ul" aria-hidden="true"></i>
-                <span data-en="ChangeLog" data-zh="更新日志">更新日志</span>
+                <span data-en="Changelog" data-zh="更新日志">更新日志</span>
             </button>
             <button type="button" class="changelog-view-tab" data-changelog-view="calendar" role="tab" aria-selected="false">
                 <i class="fab fa-github" aria-hidden="true"></i>
-                <span data-en="GitHub Calendar" data-zh="GitHub 贡献日历">GitHub 贡献日历</span>
+                <span data-en="Calendar" data-zh="贡献日历">贡献日历</span>
             </button>
             <button type="button" class="changelog-view-tab" data-changelog-view="journey" role="tab" aria-selected="false">
                 <i class="fas fa-route" aria-hidden="true"></i>
@@ -70,10 +142,10 @@
             </button>
         </nav>
 
-        <!-- GitHub 贡献日历 -->
+        <!-- 贡献日历 -->
         <section class="github-calendar-container" data-changelog-view-panel="calendar" hidden>
             <div class="github-calendar-header">
-                <h2 data-en="GitHub Contribution Calendar" data-zh="GitHub 贡献日历">GitHub 贡献日历</h2>
+                <h2 data-en="GitHub Contribution Calendar" data-zh="贡献日历">贡献日历</h2>
                 <a href="https://github.com/CaiNiaojian" target="_blank" class="github-username">
                     <i class="fab fa-github"></i>
                     <span>CaiNiaojian</span>
@@ -106,7 +178,7 @@
         <section class="changelog-search-section" data-changelog-view-panel="logs">
             <div class="changelog-search-box">
                 <i class="fas fa-search changelog-search-icon"></i>
-                <input type="text" id="changelogSearch" class="changelog-search-input"
+                <input type="text" id="changelogSearch" class="changelog-search-input" aria-label="搜索日志 / Search releases"
                        placeholder="搜索日志内容..."
                        data-placeholder-zh="搜索日志内容..."
                        data-placeholder-en="Search changelog...">
@@ -120,20 +192,39 @@
         </section>
 
         <section class="changelog-timeline" data-changelog-view-panel="logs">
-            <div class="timeline-item">
-                <div class="timeline-date">2026-12-18</div>
+            <div class="timeline-item" id="v2-2-0">
+                <div class="timeline-date">2026-12-19</div>
                 <div class="timeline-content">
-                    <h2 data-en="Mobile layout fixes and safer article rendering" data-zh="移动端布局修复与文章阅读安全升级">移动端布局修复与文章阅读安全升级</h2>
+                    <span class="release-version">V2.2.0</span>
+                    <h2  data-zh="页面加载优化与更新日志改版" data-en="Faster page loading and a redesigned changelog">页面加载优化与更新日志改版</h2>
+                    <p  data-zh="首页和文章页优先加载阅读所需的内容。日志按版本展示，方便回看每次调整的原因和细节。" data-en="The homepage and reader prioritize essential content. Each release now has a summary and detailed notes.">首页和文章页优先加载阅读所需的内容。日志按版本展示，方便回看每次调整的原因和细节。</p>
                     <ul>
-                        <li data-en="Fixed horizontal scrolling on small screens in the link application form, category page and dark-mode homepage." data-zh="修复友链申请区、分类页和夜间首页在小屏幕上的横向溢出">修复友链申请区、分类页和夜间首页在小屏幕上的横向溢出</li>
-                        <li data-en="Restored 30 figures across three machine learning reports and repaired navigation and resource links in older posts." data-zh="恢复三篇机器学习实验报告的 30 张配图，修正历史文章的导航和资源路径">恢复三篇机器学习实验报告的 30 张配图，修正历史文章的导航和资源路径</li>
-                        <li data-en="The reader now explains when an English translation is unavailable and shows the Chinese original. Single-file articles load directly." data-zh="英文译文暂缺时，阅读页会提示并展示中文原文。单文件文章直接加载原文。">英文译文暂缺时，阅读页会提示并展示中文原文。单文件文章直接加载原文。</li>
-                        <li data-en="Restricted Markdown sources, sanitized rendered HTML and improved code highlighting and diagram compatibility." data-zh="限制 Markdown 正文来源，过滤渲染后的 HTML，并改进代码高亮和流程图兼容性。">限制 Markdown 正文来源，过滤渲染后的 HTML，并改进代码高亮和流程图兼容性。</li>
-                        <li data-en="Unified home and résumé links, corrected icon and font requests, and added a bilingual 404 page with light and dark themes." data-zh="统一首页与简历入口，修复站点图标和字体请求，新增支持中英文和明暗主题的 404 页面。">统一首页与简历入口，修复站点图标和字体请求，新增支持中英文和明暗主题的 404 页面。</li>
+                        <li><strong  data-zh="首页加载" data-en="Homepage">首页加载</strong><span  data-zh="首页与关于页共用最近四条问答，动态区接近屏幕时再读取日志。首屏不再为这两块内容下载两个完整页面。" data-en="The homepage shares four recent questions with About and loads updates as they approach the viewport.">首页与关于页共用最近四条问答，动态区接近屏幕时再读取日志。首屏不再为这两块内容下载两个完整页面。</span></li>
+                        <li><strong  data-zh="文章阅读" data-en="Article reader">文章阅读</strong><span  data-zh="普通文章不再预先下载整套公式、代码高亮和流程图工具。遇到相应内容时再加载，外部服务不可用时保留可读的正文。" data-en="Math, syntax highlighting and diagrams load only when needed. Text stays readable if a service fails.">普通文章不再预先下载整套公式、代码高亮和流程图工具。遇到相应内容时再加载，外部服务不可用时保留可读的正文。</span></li>
+                        <li><strong  data-zh="博客列表" data-en="Blog index">博客列表</strong><span  data-zh="把列表样式和常用图标放回站内，浏览器无需在打开页面时重新生成样式。" data-en="Local styles and icons replace runtime stylesheet generation and an external icon library.">把列表样式和常用图标放回站内，浏览器无需在打开页面时重新生成样式。</span></li>
+                        <li><strong data-zh="图片与字体" data-en="Images and fonts">图片与字体</strong><span data-zh="夜间头像和关于页的插图按显示尺寸选择文件，屏幕外的配图延后加载。首页与博客列表先显示文字，再应用装饰字体。" data-en="The night avatar and an About illustration use responsive images. Offscreen photos load later, and decorative fonts no longer block the homepage or blog index.">夜间头像和关于页的插图按显示尺寸选择文件，屏幕外的配图延后加载。首页与博客列表先显示文字，再应用装饰字体。</span></li>
+                        <li><strong  data-zh="日志浏览" data-en="Changelog">日志浏览</strong><span  data-zh="沿用首页导航，统一日夜两套配色。四个视图支持键盘切换，小屏幕上分两行排列。贡献日历和评论在首次打开时加载。" data-en="The new navigation follows the homepage. Four keyboard-accessible views wrap on small screens. Calendar and comments load on first use.">沿用首页导航，统一日夜两套配色。四个视图支持键盘切换，小屏幕上分两行排列。贡献日历和评论在首次打开时加载。</span></li>
+                        <li><strong  data-zh="版本归档" data-en="Archives">版本归档</strong><span  data-zh="每次更新独立标注日期和版本，先读摘要，再展开细节。搜索可匹配版本号和分项标题。" data-en="Each release has its own date, version and summary. Search covers versions and section headings.">每次更新独立标注日期和版本，先读摘要，再展开细节。搜索可匹配版本号和分项标题。</span></li>
                     </ul>
                 </div>
             </div>
-
+            <div class="timeline-item" id="v2-1-0">
+                <div class="timeline-date">2026-12-18</div>
+                <div class="timeline-content">
+                    <span class="release-version">V2.1.0</span>
+                    <h2  data-zh="全站稳定性与安全性升级" data-en="Site-wide stability and security improvements">全站稳定性与安全性升级</h2>
+                    <p  data-zh="这次维护从失效的文章链接和缺失的实验配图入手，同时改善手机阅读、双语切换和文章渲染安全。" data-en="This release repairs missing figures and links, improves mobile reading and makes bilingual articles safer to render.">这次维护从失效的文章链接和缺失的实验配图入手，同时改善手机阅读、双语切换和文章渲染安全。</p>
+                    <ul>
+                        <li><strong  data-zh="全站质量基线" data-en="Quality baseline">全站质量基线</strong><span  data-zh="检查页面和静态资源之间的引用关系，建立桌面与手机、中英文、日间与夜间模式的回归检查基线。" data-en="Checked page dependencies and established desktop and mobile checks in both languages and themes.">检查页面和静态资源之间的引用关系，建立桌面与手机、中英文、日间与夜间模式的回归检查基线。</span></li>
+                        <li><strong  data-zh="资源完整性" data-en="Resources">资源完整性</strong><span  data-zh="恢复三篇机器学习实验报告中缺失的 30 张配图，修正历史文章中的图片路径、脚本引用和导航链接。" data-en="Restored 30 figures in three machine learning reports and repaired image, script and navigation paths in older posts.">恢复三篇机器学习实验报告中缺失的 30 张配图，修正历史文章中的图片路径、脚本引用和导航链接。</span></li>
+                        <li><strong  data-zh="Markdown 阅读安全" data-en="Safer Markdown">Markdown 阅读安全</strong><span  data-zh="限制可读取的正文来源，使用 DOMPurify 过滤渲染后的 HTML，并调整 Mermaid 流程图、公式与代码高亮的兼容处理。" data-en="Restricted article sources, sanitized rendered HTML with DOMPurify and improved support for Mermaid, equations and code highlighting.">限制可读取的正文来源，使用 DOMPurify 过滤渲染后的 HTML，并调整 Mermaid 流程图、公式与代码高亮的兼容处理。</span></li>
+                        <li><strong  data-zh="移动端布局" data-en="Mobile layout">移动端布局</strong><span  data-zh="修复友链申请区、文章分类页和夜间首页在窄屏上超出屏幕的问题，减少阅读时的左右拖动。" data-en="Fixed horizontal overflow on the link request form, category page and dark homepage.">修复友链申请区、文章分类页和夜间首页在窄屏上超出屏幕的问题，减少阅读时的左右拖动。</span></li>
+                        <li><strong  data-zh="双语阅读" data-en="Language fallback">双语阅读</strong><span  data-zh="英文译文暂缺时显示提示并保留中文原文。只有一个文件的文章直接加载原文，避免读者看到空白页。" data-en="Missing translations display a notice and the Chinese original. Single-file articles open directly.">英文译文暂缺时显示提示并保留中文原文。只有一个文件的文章直接加载原文，避免读者看到空白页。</span></li>
+                        <li><strong  data-zh="导航与访问" data-en="Navigation">导航与访问</strong><span  data-zh="统一首页和简历入口，修复站点图标，移除失效字体请求和重复依赖。新增支持双语与明暗模式的 404 页面。" data-en="Unified home and résumé links, fixed the favicon, removed invalid font requests and redundant dependencies, and added a bilingual 404 page with light and dark themes.">统一首页和简历入口，修复站点图标，移除失效字体请求和重复依赖。新增支持双语与明暗模式的 404 页面。</span></li>
+                        <li><strong  data-zh="测试与验证" data-en="Verification">测试与验证</strong><span  data-zh="本次发布前完成 85 组浏览器回归采样和 134 次双语正文解析检查。" data-en="The release included 85 browser regression samples and 134 bilingual article resolution checks.">本次发布前完成 85 组浏览器回归采样和 134 次双语正文解析检查。</span></li>
+                    </ul>
+                </div>
+            </div>
             <div class="timeline-item">
                 <div class="timeline-date">2026-09-06</div>
                 <div class="timeline-content">
@@ -388,7 +479,7 @@
                     <h2 data-en="What News Tip, Changelog Views, Demo Workspace, and Project Page Refresh" data-zh="What News 提示、日志视图拆分、Demo 工作空间与项目页重构">What News 提示、日志视图拆分、Demo 工作空间与项目页重构</h2>
                     <ul>
                         <li data-en="Blog What News panel: added a small dismissible What News window to pages/blog.html. It reads the latest entry from pages/changelog.html, supports light/dark mode, Chinese/English text, responsive screens, and stores the dismissed changelog version so it reappears only after a newer log is published." data-zh="博客 What News 窗口：在 pages/blog.html 左下角新增可关闭的 What News 小窗口，读取 pages/changelog.html 最新日志，兼容日夜间、中英文与不同屏幕尺寸；关闭后会记录当前日志版本，只有新日志发布后再次出现。"><strong>博客 What News 窗口</strong>：在 pages/blog.html 左下角新增可关闭的 What News 小窗口，读取 pages/changelog.html 最新日志，兼容日夜间、中英文与不同屏幕尺寸；关闭后会记录当前日志版本，只有新日志发布后再次出现。</li>
-                        <li data-en="Changelog view split: reorganized pages/changelog.html so GitHub Contribution Calendar, ChangeLog, Journey, and Questions &amp; Feedback are separated into switchable views instead of being stacked together." data-zh="更新日志视图拆分：重组 pages/changelog.html，将 GitHub 贡献日历、更新日志、时光之旅、提问与反馈拆分为可切换视图，避免所有内容堆叠在同一屏。"><strong>更新日志视图拆分</strong>：重组 pages/changelog.html，将 GitHub 贡献日历、更新日志、时光之旅、提问与反馈拆分为可切换视图，避免所有内容堆叠在同一屏。</li>
+                        <li data-en="Changelog view split: reorganized pages/changelog.html so GitHub Contribution Calendar, ChangeLog, Journey, and Questions &amp; Feedback are separated into switchable views instead of being stacked together." data-zh="更新日志视图拆分：重组 pages/changelog.html，将 贡献日历、更新日志、时光之旅、提问与反馈拆分为可切换视图，避免所有内容堆叠在同一屏。"><strong>更新日志视图拆分</strong>：重组 pages/changelog.html，将 贡献日历、更新日志、时光之旅、提问与反馈拆分为可切换视图，避免所有内容堆叠在同一屏。</li>
                         <li data-en="Demo workspace UI rebuild: redesigned pages/demo/index.html with a Hugging Face Spaces and GitHub-inspired layout while preserving theme color, bilingual switching, original module links, and responsive behavior." data-zh="Demo 工作空间 UI 重构：以 Hugging Face Spaces 与 GitHub 仓库页为参考重构 pages/demo/index.html，保留主题颜色、中英文切换、原有模块入口与响应式能力。"><strong>Demo 工作空间 UI 重构</strong>：以 Hugging Face Spaces 与 GitHub 仓库页为参考重构 pages/demo/index.html，保留主题颜色、中英文切换、原有模块入口与响应式能力。</li>
                         <li data-en="Demo-specific changelog: added pages/demo/changelog.html as a standalone log and update-plan page for Demo work only, linked from Demo quick links without mixing it with the site-wide changelog." data-zh="Demo 独立更新日志：新增 pages/demo/changelog.html，作为只记录 Demo 工作学习空间的日志与更新计划页面，并从 Demo 快速链接接入，不与全站 changelog 混用。"><strong>Demo 独立更新日志</strong>：新增 pages/demo/changelog.html，作为只记录 Demo 工作学习空间的日志与更新计划页面，并从 Demo 快速链接接入，不与全站 changelog 混用。</li>
                         <li data-en="Demo interaction cleanup: removed the Demo hero entrance and scroll-floating effects, deleted the two hero buttons, added related-blog placeholders for every learning module, added Quick Links for Demo Changelog, Docs, and Related Research, and updated the footer copyright to 2025-2026." data-zh="Demo 交互收敛：取消 Demo 首页 Hero 开屏入场与滚动浮动效果，删除两个 Hero 按钮，为每个学习模块增加关联博客占位入口，快速链接新增 Demo 更新日志、文档、相关研究，并将页脚版权更新为 2025-2026。"><strong>Demo 交互收敛</strong>：取消 Demo 首页 Hero 开屏入场与滚动浮动效果，删除两个 Hero 按钮，为每个学习模块增加关联博客占位入口，快速链接新增 Demo 更新日志、文档、相关研究，并将页脚版权更新为 2025-2026。</li>
@@ -1067,7 +1158,7 @@
             </div>
 
             <div class="giscus-wrapper">
-                <script src="https://giscus.app/client.js"
+                <script type="text/plain" id="lazy-feedback" data-src="https://giscus.app/client.js"
                         data-repo="HealthJian/healthjian.github.io"
                         data-repo-id="R_kgDOOKZrqA"
                         data-category="Announcements"
@@ -1146,8 +1237,8 @@
     <script src="../js/main.js"></script>
     <script src="../js/theme.js"></script>
     <script src="../js/language.js"></script>
-    <script src="../js/github-calendar.js"></script>
-    <script src="../js/changelog.js"></script>
+    <script src="../js/github-calendar.js?v=2.2.0"></script>
+    <script src="../js/changelog.js?v=2.2.0"></script>
     <script src="../js/footer.js"></script>
 </body>
 </html>
