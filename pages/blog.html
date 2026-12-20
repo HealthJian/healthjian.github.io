@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="blog" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -281,6 +281,8 @@
         }
     </style>
     <!-- ========== 视图切换（列表视图）样式 END ========== -->
+    <link rel="stylesheet" href="../css/design.css?v=2.4.0">
+    <script defer src="../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode" data-blog-ui="textblog">
     <!-- 导航栏 -->
@@ -318,11 +320,11 @@
         <!-- Hero & 控件 -->
         <section class="pt-16 pb-10 px-6 md:px-12 lg:px-24">
             <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col xl:flex-row justify-between items-start xl:items-end gap-6 border-b-4 border-black dark:border-white pb-6">
+                <div class="hj-archive">
                     <div>
-                        <div class="inline-block px-3 py-1 border border-black dark:border-white bg-yellow-400 text-black text-xs font-mono font-bold mb-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.25)]" data-en="Blog Archive" data-zh="文章总览">
-                            文章总览
-                        </div>
+                        <div class="hj-kicker">HEALTHJIAN　/　ARCHIVE</div>
+
+
                         <h1 class="font-mono text-5xl md:text-6xl font-bold tracking-tighter dark:text-white" data-en="Articles Overview" data-zh="文章总览">文章总览</h1>
                         <p class="mt-2 text-gray-600 dark:text-gray-400 max-w-lg" data-en="Code, life, and those fleeting sparks of ideas." data-zh="代码、生活与那些转瞬即逝的灵感。">代码、生活与那些转瞬即逝的灵感。</p>
                     </div>
@@ -361,7 +363,7 @@
         </section>
 
         <!-- ========== LOTTIE space_plant START：删除本段至 END 可回档 ========== -->
-        <div class="px-6 md:px-12 lg:px-24 -mt-6 mb-2 flex justify-center pointer-events-none select-none" aria-hidden="true">
+        <div class="hj-plant" aria-hidden="true">
             <div class="blog-space-plant-wrap" id="blogSpacePlantWrap" title="Space plant animation">
                 <div id="blogSpacePlant" class="blog-space-plant"></div>
                 <span class="blog-space-plant-fallback">🌱</span>
@@ -370,6 +372,15 @@
         <!-- ========== LOTTIE space_plant END ========== -->
 
         <!-- 文章卡片区 -->
+        <aside id="blogWhatsNews" class="blog-whats-news" aria-live="polite" hidden>
+        <button id="blogWhatsNewsClose" class="blog-whats-news-close" type="button" aria-label="Close">×</button>
+        <div class="blog-whats-news-inner">
+            <div class="blog-whats-news-kicker" data-en="What news!" data-zh="最新动态">最新动态</div>
+            <div id="blogWhatsNewsTitle" class="blog-whats-news-title"></div>
+            <div id="blogWhatsNewsMeta" class="blog-whats-news-meta"></div>
+            <a id="blogWhatsNewsLink" class="blog-whats-news-link" href="changelog.html" data-en="View changelog" data-zh="查看更新日志">查看更新日志</a>
+        </div>
+    </aside>
         <section class="px-6 md:px-12 lg:px-24 pb-20">
             <div class="max-w-7xl mx-auto">
                 <div id="blog-grid" class="blog-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-300">
@@ -400,15 +411,7 @@
         <i data-lucide="chevron-up" class="w-5 h-5 mx-auto"></i>
     </button>
 
-    <aside id="blogWhatsNews" class="blog-whats-news" aria-live="polite" hidden>
-        <button id="blogWhatsNewsClose" class="blog-whats-news-close" type="button" aria-label="Close">×</button>
-        <div class="blog-whats-news-inner">
-            <div class="blog-whats-news-kicker" data-en="What news!" data-zh="最新动态">最新动态</div>
-            <div id="blogWhatsNewsTitle" class="blog-whats-news-title"></div>
-            <div id="blogWhatsNewsMeta" class="blog-whats-news-meta"></div>
-            <a id="blogWhatsNewsLink" class="blog-whats-news-link" href="changelog.html" data-en="View changelog" data-zh="查看更新日志">查看更新日志</a>
-        </div>
-    </aside>
+    
 
     <!-- ========== 粒子格言装饰 START（删除本段至 END 可回档）========== -->
     <style>
@@ -689,10 +692,10 @@
                             <div class="flex flex-wrap gap-2">
                                 ${(lang === 'en' ? (item.tags_en || item.tags) : item.tags).map(t => `<span class="text-xs px-3 py-1 rounded-full border border-black/30 dark:border-white/40 bg-blue-50 dark:bg-blue-900/30 text-blue-900 dark:text-blue-200">${t}</span>`).join('')}
                             </div>
-                            <div class="flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-300">
+                            <a href="${item.url}" target="_blank" rel="noopener" class="hj-more">
                                 <span>${lang === 'en' ? 'Read More' : '阅读更多'}</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </div>
+                            </a>
                         </div>
                     `;
                     grid.appendChild(card);
