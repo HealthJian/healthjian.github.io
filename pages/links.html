@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="links" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,13 @@
             .apply-container input, .apply-container select, .apply-container textarea { min-width: 0; max-width: 100%; }
             .apply-container .form-actions { flex-wrap: wrap; }
         }
+        #friend-link-form .delivery-note {padding:12px 14px;border-radius:12px;background:var(--hj-wash);color:var(--hj-ink)}
+        #friend-link-form .delivery-note p {margin:0;font:400 14px/1.7 var(--hj-font);color:inherit}
+        #friend-link-form .delivery-note p+p {margin-top:4px;color:var(--hj-muted)}
+        #friend-link-form #site-type {width:100%;box-sizing:border-box;border:1px solid var(--hj-line);border-radius:11px;padding:10px 12px;background:var(--hj-surface);color:var(--hj-ink);font:400 16px var(--hj-font)}
     </style>
+    <link rel="stylesheet" href="../css/design.css?v=2.4.0">
+    <script defer src="../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -151,52 +157,59 @@
                 <!-- 右列：申请表单（直接展示） -->
                 <div style="background:var(--card-background,#fff);border-radius:var(--border-radius,12px);padding:28px 30px;box-shadow:0 4px 20px rgba(0,0,0,0.05);border:1px solid rgba(0,0,0,0.04);display:flex;flex-direction:column;">
                     <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:1.1rem;" data-en="Application Form" data-zh="申请表单"><i class="fas fa-paper-plane" style="color:var(--primary-color,#007AFF);"></i> 申请表单</h3>
-                    <form id="friend-link-form" class="friend-link-form" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+                    <form id="friend-link-form" method="post" action="https://formsubmit.co/gaojian1573@foxmail.com" target="_blank" rel="noopener" accept-charset="UTF-8" class="friend-link-form" style="display:flex;flex-direction:column;gap:16px;flex:1;">
+                        <input type="hidden" name="_subject" value="【HealthJian Blog】新的友链申请">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true" style="display:none!important">
                         <div class="form-group">
                             <label for="site-name" class="required-field" data-en="Site Name" data-zh="网站名称">网站名称</label>
-                            <input type="text" id="site-name" placeholder="例如：技术博客" required>
+                            <input type="text" id="site-name" name="网站名称" maxlength="60" pattern=".*\S.*" placeholder="例如：技术博客" required>
                         </div>
                         <div class="form-group">
                             <label for="site-url" class="required-field" data-en="Site URL" data-zh="网站链接">网站链接</label>
-                            <input type="url" id="site-url" placeholder="https://yourblog.com" required>
+                            <input type="url" id="site-url" name="网站链接" maxlength="512" placeholder="https://yourblog.com" required>
                         </div>
                         <div class="form-group">
                             <label for="avatar-url" class="required-field" data-en="Avatar URL" data-zh="头像链接">头像链接</label>
-                            <input type="url" id="avatar-url" placeholder="https://yourblog.com/avatar.png" required>
+                            <input type="url" id="avatar-url" name="头像链接" maxlength="512" placeholder="https://yourblog.com/avatar.png" required>
                         </div>
                         <div class="form-group">
                             <label for="site-desc" class="required-field" data-en="Description" data-zh="网站描述">网站描述</label>
-                            <textarea id="site-desc" placeholder="简短描述您的网站（30字以内）" maxlength="30" required></textarea>
+                            <textarea id="site-desc" name="网站描述" placeholder="简短描述您的网站（30字以内）" maxlength="30" required></textarea>
                             <span class="char-counter"><span id="char-count">0</span>/30</span>
                         </div>
                         <div class="form-group">
                             <label for="site-type" class="required-field" data-en="Category" data-zh="网站分类">网站分类</label>
-                            <select id="site-type" required>
+                            <select id="site-type" name="网站分类" required>
                                 <option value="" disabled selected data-en="Select a category" data-zh="请选择分类">请选择分类</option>
-                                <option value="tech">技术博客</option>
-                                <option value="design">设计博客</option>
-                                <option value="personal">个人博客</option>
-                                <option value="life">生活博客</option>
-                                <option value="study">学习笔记</option>
-                                <option value="other">其他</option>
+                                <option value="技术博客" data-en="Tech" data-zh="技术博客">技术博客</option>
+                                <option value="设计博客" data-en="Design" data-zh="设计博客">设计博客</option>
+                                <option value="个人博客" data-en="Personal" data-zh="个人博客">个人博客</option>
+                                <option value="生活博客" data-en="Life" data-zh="生活博客">生活博客</option>
+                                <option value="学习笔记" data-en="Study" data-zh="学习笔记">学习笔记</option>
+                                <option value="其他" data-en="Other" data-zh="其他">其他</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="contact-email" class="required-field" data-en="Email" data-zh="联系邮箱">联系邮箱</label>
-                            <input type="email" id="contact-email" placeholder="your@email.com" required>
+                            <input type="email" id="contact-email" name="email" autocomplete="email" maxlength="254" placeholder="your@email.com" required>
                         </div>
                         <div class="form-group">
                             <label data-en="Verified?" data-zh="确认互链">确认互链</label>
                             <div class="verify-container" style="display:flex;gap:16px;margin-top:4px;">
                                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;">
-                                    <input type="radio" name="verify" value="yes" required> 
+                                    <input type="radio" name="互链状态" value="已添加" required> 
                                     <span data-en="Yes, added" data-zh="已添加">已添加</span>
                                 </label>
                                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;">
-                                    <input type="radio" name="verify" value="no"> 
+                                    <input type="radio" name="互链状态" value="稍后添加"> 
                                     <span data-en="Will add later" data-zh="稍后添加">稍后添加</span>
                                 </label>
                             </div>
+                        </div>
+                        <div class="delivery-note">
+                            <p data-zh="提交后，请在新标签页完成 FormSubmit 验证并查看结果。申请资料和联系邮箱将由该服务转发给站长，审核通过后才会展示友链。" data-en="Complete verification and check the result in the new tab. FormSubmit forwards your details and email to the site owner. Links are reviewed before publication.">提交后，请在新标签页完成 FormSubmit 验证并查看结果。申请资料和联系邮箱将由该服务转发给站长，审核通过后才会展示友链。</p>
+                            <p data-zh="如果页面无法打开，请用「邮件申请」发送已填内容。" data-en="If the page does not open, use Email Instead to send your details.">如果页面无法打开，请用「邮件申请」发送已填内容。</p>
                         </div>
                         <div class="form-actions" style="display:flex;gap:12px;margin-top:auto;padding-top:8px;">
                             <button type="submit" class="submit-btn" data-en="Submit" data-zh="提交申请" style="flex:1;">提交申请</button>
@@ -638,16 +651,46 @@
                 });
             }
             
-            // 初始化友链申请表单事件
-            if(document.getElementById('friend-link-form')) {
-                document.getElementById('friend-link-form').addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    alert('感谢您的申请！我会尽快审核并添加您的网站。');
-                    this.reset();
-                    if(document.getElementById('char-count')) document.getElementById('char-count').textContent = '0';
-                });
+            // Keep the native POST and provider verification page. Never infer delivery from a click.
+            const form = document.getElementById('friend-link-form');
+            const fallback = form.querySelector('.option-btn');
+            const send = form.querySelector('.submit-btn');
+            const email = new URL(form.action).pathname.slice(1);
+            const linkFields = [form.querySelector('#site-url'), form.querySelector('#avatar-url')];
+            function validateApplication() {
+                const en = document.body.classList.contains('en');
+                for (const field of linkFields) {
+                    let valid = false;
+                    try {
+                        const url = new URL(field.value);
+                        valid = /^https?:$/i.test(url.protocol) && !url.username && !url.password;
+                    } catch {}
+                    field.setCustomValidity(!field.value || valid ? '' :
+                        (en ? 'Enter an HTTP or HTTPS link without credentials.' : '请填写不含账号密码的 HTTP 或 HTTPS 链接。'));
+                }
+                siteDescTextarea.setCustomValidity(siteDescTextarea.value && !siteDescTextarea.value.trim()
+                    ? (en ? 'Enter a description.' : '请填写网站描述。') : '');
             }
-            
+            form.addEventListener('input', validateApplication);
+            form.addEventListener('submit', function(event) {
+                validateApplication();
+                if (send.disabled || !form.reportValidity()) {
+                    event.preventDefault();
+                    return;
+                }
+                send.disabled = true;
+                setTimeout(() => { send.disabled = false; }, 5000);
+            });
+            window.addEventListener('pageshow', () => { send.disabled = false; validateApplication(); });
+            fallback.addEventListener('click', function() {
+                const data = new FormData(form);
+                const body = ['网站名称','网站链接','头像链接','网站描述','网站分类','email','互链状态']
+                    .map(key => (key === 'email' ? '联系邮箱' : key) + '：' + (data.get(key) || ''))
+                    .join('\r\n');
+                fallback.href = 'mailto:' + email + '?subject=' + encodeURIComponent('【HealthJian Blog】友链申请')
+                    + '&body=' + encodeURIComponent(body);
+            });
+
             // 卡片鼠标跟随效果
             const cards = document.querySelectorAll('.site-card, .friend-card');
             cards.forEach(card => {

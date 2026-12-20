@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="post" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../../../css/design.css?v=2.4.0">
+    <script defer src="../../../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -352,7 +354,7 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</cod
                             <pre><code class="language-cpp">#include &lt;iostream&gt;
 
 int main() {
-    std::cout << "Hello, world!" << std::endl;
+    std::cout &lt;&lt; "Hello, world!" &lt;&lt; std::endl;
     return 0;
 }</code></pre>
                         </div>
@@ -440,7 +442,7 @@ hello</code></pre>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化代码高亮
-            hljs.highlightAll();
+            if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(code => window.hljs.highlightElement(code));
             
             // 设置初始代码高亮主题
             updateCodeTheme();
@@ -469,7 +471,7 @@ hello</code></pre>
                 }
                 
                 // 重新应用代码高亮
-                hljs.highlightAll();
+                if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(code => window.hljs.highlightElement(code));
             }
         });
     </script>

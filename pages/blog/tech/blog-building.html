@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="post" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css">
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="../../../css/design.css?v=2.4.0">
+    <script defer src="../../../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -481,7 +483,7 @@
 function getThemeByTime() {
     const hour = new Date().getHours();
     // 6:00-18:00 为日间模式，19:00-5:00 为夜间模式
-    return (hour >= 6 && hour <= 18) ? 'light-mode' : 'dark-mode';
+    return (hour >= 6 && hour &lt;= 18) ? 'light-mode' : 'dark-mode';
 }
 
 // 检查用户之前的主题偏好
@@ -644,18 +646,18 @@ function loadPagePosts(page, filter = 'all') {
         const postElement = document.createElement('article');
         postElement.className = 'blog-post';
         postElement.innerHTML = `
-            <div class="blog-post-header">
-                <div class="blog-post-meta">
-                    <span class="post-date">${post.date}</span>
-                </div>
-            </div>
-            <h2 class="blog-post-title">${post.title[currentLang]}</h2>
-            <p class="blog-post-excerpt">${post.excerpt[currentLang]}</p>
-            <div class="blog-post-footer">
-                <a href="${post.url}" class="read-more" data-en="Read More" data-zh="阅读更多">
+            &lt;div class="blog-post-header">
+                &lt;div class="blog-post-meta">
+                    &lt;span class="post-date">${post.date}&lt;/span>
+                &lt;/div>
+            &lt;/div>
+            &lt;h2 class="blog-post-title">${post.title[currentLang]}&lt;/h2>
+            &lt;p class="blog-post-excerpt">${post.excerpt[currentLang]}&lt;/p>
+            &lt;div class="blog-post-footer">
+                &lt;a href="${post.url}" class="read-more" data-en="Read More" data-zh="阅读更多">
                     ${currentLang === 'en' ? 'Read More' : '阅读更多'}
-                </a>
-            </div>
+                &lt;/a>
+            &lt;/div>
         `;
         blogList.appendChild(postElement);
     });
@@ -998,7 +1000,7 @@ jobs:
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化代码高亮
-            window.hljs?.highlightAll();
+            if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(code => window.hljs.highlightElement(code));
         });
     </script>
     <script src="../../../js/main.js"></script>

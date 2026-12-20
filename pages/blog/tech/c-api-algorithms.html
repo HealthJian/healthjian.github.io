@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="post" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css">
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="../../../css/design.css?v=2.4.0">
+    <script defer src="../../../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -776,7 +778,7 @@ printf("Time: %f seconds",
                         
                         <div class="code-block">
                             <pre><code class="language-c">int isalpha(int c);
-// 伪代码：return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');</code></pre>
+// 伪代码：return (c >= 'A' && c &lt;= 'Z') || (c >= 'a' && c &lt;= 'z');</code></pre>
                         </div>
                         
                         <div class="bilingual-content">
@@ -876,8 +878,8 @@ printf("Time: %f seconds",
                         <div class="code-block">
                             <pre><code class="language-c">void transpose(int *matrix, int n){
     int temp;
-    for(int i=0; i<n; i++){
-        for(int j=i+1; j<n; j++){
+    for(int i=0; i&lt;n; i++){
+        for(int j=i+1; j&lt;n; j++){
             temp = matrix[i*n + j];
             matrix[i*n + j] = matrix[j*n + i];
             matrix[j*n + i] = temp;
@@ -993,7 +995,7 @@ printf("Time: %f seconds",
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化代码高亮
-            window.hljs?.highlightAll();
+            if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(code => window.hljs.highlightElement(code));
         });
     </script>
     <script src="../../../js/main.js"></script>

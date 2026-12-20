@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-hj="post" lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-light.min.css">
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="../../../css/design.css?v=2.4.0">
+    <script defer src="../../../js/design.js?v=2.4.0"></script>
 </head>
 <body class="light-mode">
     <!-- 导航栏 -->
@@ -187,17 +189,17 @@ int main() {
     int value[thread_count];
     
     // Initialize thread values
-    for (int i = 0; i < thread_count; i++) {
+    for (int i = 0; i &lt; thread_count; i++) {
         value[i] = i;
     }
 
     // Create the threads
-    for (int i = 0; i < thread_count; i++) {
+    for (int i = 0; i &lt; thread_count; i++) {
         pthread_create(&thread_ID[i], NULL, Thread_sum, &value[i]);
     }
     
     // Wait for threads to terminate
-    for (int i = 0; i < thread_count; i++) {
+    for (int i = 0; i &lt; thread_count; i++) {
         pthread_join(thread_ID[i], NULL);
     }
     
@@ -214,7 +216,7 @@ void* Thread_sum(void* rank) {
     long long my_last_i = my_first_i + my_n;
     
     // Calculate partial sum
-    for (long long i = my_first_i; i < my_last_i; i++) {
+    for (long long i = my_first_i; i &lt; my_last_i; i++) {
         double temp = (i + 0.5) / n;
         my_sum += 4.0 / (1.0 + temp * temp) / n;
     }
@@ -426,7 +428,7 @@ void* Thread_sum(void* rank) {
                     // CUDA核函数：向量加法
                     __global__ void vectorAdd(const float *A, const float *B, float *C, int numElements) {
                         int i = blockDim.x * blockIdx.x + threadIdx.x;
-                        if (i < numElements) {
+                        if (i &lt; numElements) {
                             C[i] = A[i] + B[i];
                         }
                     }
@@ -442,7 +444,7 @@ void* Thread_sum(void* rank) {
                         float *h_C = (float *)malloc(size);
                         
                         // 初始化输入向量
-                        for (int i = 0; i < numElements; ++i) {
+                        for (int i = 0; i &lt; numElements; ++i) {
                             h_A[i] = rand()/(float)RAND_MAX;
                             h_B[i] = rand()/(float)RAND_MAX;
                         }
@@ -462,13 +464,13 @@ void* Thread_sum(void* rank) {
                         // 启动CUDA核函数
                         int threadsPerBlock = 256;
                         int blocksPerGrid = (numElements + threadsPerBlock - 1) / threadsPerBlock;
-                        vectorAdd<<<blocksPerGrid, threadsPerBlock>>>(d_A, d_B, d_C, numElements);
+                        vectorAdd&lt;&lt;&lt;blocksPerGrid, threadsPerBlock>>>(d_A, d_B, d_C, numElements);
                         
                         // 将结果从设备复制回主机
                         cudaMemcpy(h_C, d_C, size, cudaMemcpyDeviceToHost);
                         
                         // 验证结果
-                        for (int i = 0; i < numElements; ++i) {
+                        for (int i = 0; i &lt; numElements; ++i) {
                             if (fabs(h_A[i] + h_B[i] - h_C[i]) > 1e-5) {
                                 fprintf(stderr, "Result verification failed at element %d!\n", i);
                                 exit(EXIT_FAILURE);
@@ -676,7 +678,7 @@ void* Thread_sum(void* rank) {
                             <pre><code class="language-cpp">// 使用统一内存的向量加法示例
                     __global__ void vectorAdd(float *A, float *B, float *C, int numElements) {
                         int i = blockDim.x * blockIdx.x + threadIdx.x;
-                        if (i < numElements) {
+                        if (i &lt; numElements) {
                             C[i] = A[i] + B[i];
                         }
                     }
@@ -692,7 +694,7 @@ void* Thread_sum(void* rank) {
                         cudaMallocManaged(&C, size);
                         
                         // 初始化数据
-                        for (int i = 0; i < numElements; ++i) {
+                        for (int i = 0; i &lt; numElements; ++i) {
                             A[i] = rand()/(float)RAND_MAX;
                             B[i] = rand()/(float)RAND_MAX;
                         }
@@ -700,13 +702,13 @@ void* Thread_sum(void* rank) {
                         // 启动核函数
                         int threadsPerBlock = 256;
                         int blocksPerGrid = (numElements + threadsPerBlock - 1) / threadsPerBlock;
-                        vectorAdd<<<blocksPerGrid, threadsPerBlock>>>(A, B, C, numElements);
+                        vectorAdd&lt;&lt;&lt;blocksPerGrid, threadsPerBlock>>>(A, B, C, numElements);
                         
                         // 同步设备
                         cudaDeviceSynchronize();
                         
                         // 验证结果（直接访问统一内存）
-                        for (int i = 0; i < numElements; ++i) {
+                        for (int i = 0; i &lt; numElements; ++i) {
                             if (fabs(A[i] + B[i] - C[i]) > 1e-5) {
                                 fprintf(stderr, "Result verification failed at element %d!\n", i);
                                 exit(EXIT_FAILURE);
@@ -740,8 +742,8 @@ void* Thread_sum(void* rank) {
                         cudaStreamCreate(&stream2);
                         
                         // 在不同流中执行核函数和内存操作
-                        kernel1<<<blocks, threads, 0, stream1>>>(data1);
-                        kernel2<<<blocks, threads, 0, stream2>>>(data2);
+                        kernel1&lt;&lt;&lt;blocks, threads, 0, stream1>>>(data1);
+                        kernel2&lt;&lt;&lt;blocks, threads, 0, stream2>>>(data2);
                         
                         cudaMemcpyAsync(h_data1, d_data1, size, cudaMemcpyDeviceToHost, stream1);
                         cudaMemcpyAsync(h_data2, d_data2, size, cudaMemcpyDeviceToHost, stream2);
@@ -822,7 +824,7 @@ void* Thread_sum(void* rank) {
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化代码高亮
-            window.hljs?.highlightAll();
+            if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(code => window.hljs.highlightElement(code));
         });
     </script>
     <script src="../../../js/main.js"></script>
