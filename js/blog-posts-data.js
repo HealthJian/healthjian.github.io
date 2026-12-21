@@ -1,6 +1,18 @@
 // 博客文章数据源：供 blog.js、博客页、分类页与首页最新文章复用
 window.BLOG_POSTS_DATA = [
         {
+            "id": "diy-pc-waiting-cost-20261221",
+            "title": "装机再等半年，能省多少钱？把显卡、内存和 SSD 分开算",
+            "title_en": "What Is Six Months of Waiting Worth? Pricing a PC Build Part by Part",
+            "excerpt": "同一张装机清单，两个月贵了 346 美元。复盘两份硬件周期报告，我把显卡、内存和 SSD 拆开算了一遍，发现分批买相对等到 618 一次买齐，预期只省 65 美元。为了这点差价，值得让半台电脑在家吃灰吗？",
+            "excerpt_en": "A PC build rose by $346 in two months. Two hardware reports put the expected savings from buying in stages at just $65 over buying everything in June. Is it worth leaving half a PC in a box?",
+            "date": "2026-12-21",
+            "url": "/pages/blog/moban_new_md.html?md=../../context/20261221_zh_1.md",
+            "category": "tech",
+            "tags": ["DIY 装机", "硬件价格", "显卡", "DDR5", "SSD", "决策分析"],
+            "tags_en": ["PC Building", "Hardware Prices", "GPU", "DDR5", "SSD", "Decision Analysis"]
+        },
+        {
             "id": "smart-manufacturing-difficult-transformation-20261216",
             "title": "制造业的智能化：一场艰难的转型，但值得硬啃",
             "title_en": "Smart Manufacturing: A Difficult Transformation Worth Taking On",
