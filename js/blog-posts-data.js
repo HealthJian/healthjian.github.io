@@ -1,6 +1,18 @@
 // 博客文章数据源：供 blog.js、博客页、分类页与首页最新文章复用
 window.BLOG_POSTS_DATA = [
         {
+            "id": "winnt-om-review-automation-20261221",
+            "title": "给 Windows NT 老机台装上“眼睛”和“大脑”：半导体光学缺陷复查自动化架构、视觉工程与落地全复盘",
+            "title_en": "Giving Old Windows NT Machines “Eyes” and a “Brain”: A Full Postmortem of Semiconductor Optical Defect Review Automation Architecture, Vision Engineering, and Implementation",
+            "excerpt": "复盘一套在 Windows NT 光学缺陷复查机台上的零侵入自动化方案：跳板机便携 Python、VNC 视觉伺服、OpenCV 与轻量 YOLO 混合对位，以及只读采集、加载延迟治理和分阶段落地。",
+            "excerpt_en": "A postmortem of a zero-intrusion automation stack for Windows NT optical defect review tools: portable Python on a jump host, VNC visual servoing, hybrid OpenCV/YOLO alignment, read-only capture, latency mitigation, and phased rollout.",
+            "date": "2026-12-21",
+            "url": "/pages/blog/moban_new_md.html?md=../../context/20261221_zh_2.md",
+            "category": "tech",
+            "tags": ["半导体自动化", "Windows NT", "VNC", "OpenCV", "YOLO", "视觉对位", "工业自动化"],
+            "tags_en": ["Semiconductor Automation", "Windows NT", "VNC", "OpenCV", "YOLO", "Visual Alignment", "Industrial Automation"]
+        },
+        {
             "id": "diy-pc-waiting-cost-20261221",
             "title": "装机再等半年，能省多少钱？把显卡、内存和 SSD 分开算",
             "title_en": "What Is Six Months of Waiting Worth? Pricing a PC Build Part by Part",
