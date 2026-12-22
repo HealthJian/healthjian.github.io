@@ -1,6 +1,18 @@
 // 博客文章数据源：供 blog.js、博客页、分类页与首页最新文章复用
 window.BLOG_POSTS_DATA = [
         {
+            id: "steam-ai-slop-indie-games-20261221",
+            title: "粗制滥造的AI游戏淹没了Steam，G胖能怎么办？",
+            title_en: "Crudely Made AI Games Are Flooding Steam—What Can Gabe Newell Do?",
+            excerpt: "AI生成游戏大量涌入Steam，导致新品节取消；文章分析独立游戏开发者面临的发现危机、平台审核与入场费方案、AI筛选精品的局限，以及独立游戏资本化趋势。",
+            excerpt_en: "AI-generated games are flooding Steam and forcing Next Fest cancellations; the article examines the discoverability crisis for indie developers, platform review and entry-fee proposals, the limits of AI-based curation, and the capitalization of indie games.",
+            date: "2026-12-22",
+            url: "/pages/blog/moban_new_md.html?md=../../context/20261222_zh_1.md",
+            category: "excerpt",
+            tags: ["AI游戏", "Steam", "独立游戏", "游戏产业", "平台经济", "AI生成内容"],
+            tags_en: ["AI Games", "Steam", "Indie Games", "Game Industry", "Platform Economy", "AI-Generated Content"]
+        },
+        {
             "id": "winnt-om-review-automation-20261221",
             "title": "给 Windows NT 老机台装上“眼睛”和“大脑”：半导体光学缺陷复查自动化架构、视觉工程与落地全复盘",
             "title_en": "Giving Old Windows NT Machines “Eyes” and a “Brain”: A Full Postmortem of Semiconductor Optical Defect Review Automation Architecture, Vision Engineering, and Implementation",
