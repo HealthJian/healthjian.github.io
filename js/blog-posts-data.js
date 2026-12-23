@@ -1,6 +1,18 @@
 // 博客文章数据源：供 blog.js、博客页、分类页与首页最新文章复用
 window.BLOG_POSTS_DATA = [
         {
+            "id": "carbon-based-small-model-great-brain-20261223",
+            "title": "碳基小模型——伟大的大脑",
+            "title_en": "The Carbon-Based Small Model—The Great Brain",
+            "excerpt": "GPT-6.3 Astra、Claude Opus 5.6、Gemini 4 Carbon、DeepSeek、Kimi、MiniMax、可灵……2026 年的 AI 几乎以周为单位刷新人类的认知上限。站在硅基巨塔脚下，越来越多人开始拿着大模型的评测指标审视自己：注意力涣散、短期记忆丢包、说话卡顿、缺乏思考链……我们忍不住苦笑着自称“碳基小模型”。但今天，我想替我们的“大脑叔叔”说句公道话——也顺便聊聊，在 AI 接管越来越多答案的时代，普通人该如何通过几件不起眼的小事，悄悄夺回自己的思考力。",
+            "excerpt_en": "GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Carbon, DeepSeek, Kimi, MiniMax, Kling… In 2026, AI is pushing the limits of human cognition almost on a weekly basis. Standing at the foot of the silicon tower, more and more people have begun to examine themselves against the benchmark metrics of large models: scattered attention, short-term memory packet loss, stuttering when speaking, a lack of chain of thought… We cannot help but call ourselves “carbon-based small models” with a wry smile. But today, I want to speak up for our “Uncle Brain”—and, while I’m at it, talk about how ordinary people can quietly reclaim their ability to think through a few inconspicuous small habits in an age when AI is taking over more and more answers.",
+            "date": "2026-12-23",
+            "url": "/pages/blog/moban_new_md.html?md=../../context/20261223_zh_1.md",
+            "category": "idea",
+            "tags": ["AI大模型", "脑科学", "神经可塑性", "认知债务", "碳基大脑", "人机协作"],
+            "tags_en": ["AI Large Models", "Brain Science", "Neuroplasticity", "Cognitive Debt", "Carbon-Based Brain", "Human-AI Collaboration"]
+        },
+        {
             id: "steam-ai-slop-indie-games-20261221",
             title: "粗制滥造的AI游戏淹没了Steam，G胖能怎么办？",
             title_en: "Crudely Made AI Games Are Flooding Steam—What Can Gabe Newell Do?",
