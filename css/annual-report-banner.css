@@ -1,0 +1,142 @@
+.annual-report-banner {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: min(calc(100% - 40px), 1120px);
+    min-height: 50px;
+    margin: 18px auto 0;
+    padding: 9px 18px;
+    overflow: hidden;
+    border: 1px solid rgba(190, 116, 124, 0.22);
+    border-radius: 14px;
+    background: linear-gradient(115deg, rgba(255, 239, 242, 0.96), rgba(255, 250, 229, 0.96) 50%, rgba(232, 248, 239, 0.96));
+    box-shadow: 0 8px 26px rgba(91, 75, 62, 0.08);
+    color: #38322e;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-decoration: none;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.annual-report-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(#ef6a76, #f2c14e, #43a77b, #6d83e8);
+}
+
+.annual-report-banner:hover {
+    transform: translateY(-2px);
+    border-color: rgba(190, 116, 124, 0.42);
+    box-shadow: 0 12px 30px rgba(91, 75, 62, 0.13);
+    text-decoration: none;
+}
+
+.annual-report-banner__year {
+    flex: none;
+    color: #bd4756;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.annual-report-banner__title {
+    flex: none;
+    color: inherit;
+    font-weight: 750;
+}
+
+.annual-report-banner__text {
+    color: #766c65;
+    font-size: 0.82rem;
+}
+
+.annual-report-banner__link {
+    flex: none;
+    margin-left: auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #38322e;
+    color: #fffaf2;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.dark-mode .annual-report-banner,
+.dark .annual-report-banner {
+    border-color: rgba(255, 220, 170, 0.2);
+    background: linear-gradient(115deg, rgba(60, 31, 43, 0.96), rgba(47, 45, 35, 0.96) 50%, rgba(23, 55, 48, 0.96));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    color: #f8f2e9;
+}
+
+body.dark-mode .annual-report-banner__text,
+.dark .annual-report-banner__text {
+    color: #d4c8bc;
+}
+
+body.dark-mode .annual-report-banner__year,
+.dark .annual-report-banner__year {
+    color: #ff9eaa;
+}
+
+body.dark-mode .annual-report-banner__link,
+.dark .annual-report-banner__link {
+    background: #f6eee2;
+    color: #2f2a26;
+}
+
+body.index-new .annual-report-banner {
+    margin-top: 108px;
+}
+
+@media (max-width: 760px) {
+    .annual-report-banner__text {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .annual-report-banner {
+        gap: 9px;
+        width: calc(100% - 28px);
+        min-height: 44px;
+        margin-top: 12px;
+        padding: 7px 11px 7px 14px;
+        border-radius: 12px;
+        font-size: 0.82rem;
+    }
+
+    .annual-report-banner__year {
+        font-size: 0.86rem;
+    }
+
+    .annual-report-banner__link {
+        padding: 4px 9px;
+        font-size: 0.74rem;
+    }
+
+    body.index-new .annual-report-banner {
+        margin-top: 82px;
+    }
+}
+
+@media (max-width: 360px) {
+    .annual-report-banner__year {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .annual-report-banner {
+        transition: none;
+    }
+}
